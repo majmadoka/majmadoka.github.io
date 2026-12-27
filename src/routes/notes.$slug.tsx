@@ -1,6 +1,5 @@
 import { notes } from 'virtual:garden-content';
 import { createFileRoute, Link, Navigate } from '@tanstack/react-router';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect } from 'react';
 import { ArticleBody } from '@/components/ArticleBody';
 import { GardenLayout } from '@/components/GardenLayout';
@@ -13,11 +12,7 @@ const NotePage = () => {
   const note = noteIndex >= 0 ? notes[noteIndex] : undefined;
 
   useEffect(() => {
-    if (note) {
-      document.title = `${note.title} — 鹿目圆的数字花园`;
-    } else {
-      document.title = '未找到笔记 — 鹿目圆的数字花园';
-    }
+    document.title = note ? `${note.title} — 鹿目圆` : '404 — 鹿目圆';
   }, [note]);
 
   if (slug !== normalizedSlug) {
@@ -30,19 +25,14 @@ const NotePage = () => {
     return (
       <GardenLayout>
         <section className="py-12">
-          <p className="font-mono text-xs uppercase tracking-widest text-sakura">
-            404 · Note
-          </p>
-          <h1 className="mt-2 font-serif text-2xl font-semibold text-prussian">
-            没有找到这篇田野笔记
-          </h1>
+          <h1 className="text-lg font-semibold text-ink">404</h1>
+          <p className="mt-2 text-sm text-muted">没有找到这篇笔记。</p>
           <div className="mt-6">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 font-sans text-sm text-prussian hover:text-sakura"
+              className="text-sm text-muted underline underline-offset-4 hover:text-ink"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>回到数字花园</span>
+              ← 返回首页
             </Link>
           </div>
         </section>
@@ -57,29 +47,20 @@ const NotePage = () => {
   return (
     <GardenLayout>
       <article>
-        <header className="mb-10 border-b border-rule pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-sakura">
-            {note.eyebrow || 'Field Note'}
-          </p>
-          <h1 className="mt-3 font-serif text-[1.85rem] font-semibold leading-[1.35] text-prussian sm:text-[2.05rem]">
+        <header className="mb-10">
+          <h1 className="m-0 text-2xl font-semibold leading-snug tracking-tight text-ink">
             {note.title}
           </h1>
           {note.subtitle ? (
-            <p className="mt-2 text-base leading-relaxed text-muted">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               {note.subtitle}
             </p>
           ) : null}
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-faint">
+          <div className="mt-4 flex items-center gap-2 font-mono text-xs tabular-nums text-faint">
             <time dateTime={note.date}>{note.date}</time>
             <span>·</span>
-            <span className="rounded bg-prussian-soft px-2 py-0.5 text-prussian">
-              {note.tag}
-            </span>
-            <span>·</span>
             <span>约 {note.charCount.toLocaleString('zh-CN')} 字</span>
-            <span>·</span>
-            <span>阅读约 {note.readingMinutes} 分钟</span>
           </div>
         </header>
 
@@ -87,24 +68,19 @@ const NotePage = () => {
 
         <nav
           aria-label="笔记导航"
-          className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 font-sans text-sm"
+          className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted"
         >
           {prevNote ? (
             <Link
               to="/notes/$slug"
               params={{ slug: prevNote.slug }}
-              className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-prussian"
+              className="transition-colors hover:text-ink"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>上一篇：{prevNote.title}</span>
+              ← {prevNote.title}
             </Link>
           ) : (
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-prussian"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>回到花园目录</span>
+            <Link to="/" className="transition-colors hover:text-ink">
+              ← 返回首页
             </Link>
           )}
 
@@ -112,18 +88,13 @@ const NotePage = () => {
             <Link
               to="/notes/$slug"
               params={{ slug: nextNote.slug }}
-              className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-prussian"
+              className="transition-colors hover:text-ink"
             >
-              <span>下一篇：{nextNote.title}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              {nextNote.title} →
             </Link>
           ) : (
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-prussian"
-            >
-              <span>回到花园首页</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+            <Link to="/" className="transition-colors hover:text-ink">
+              返回首页 →
             </Link>
           )}
         </nav>

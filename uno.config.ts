@@ -19,27 +19,18 @@ export default defineConfig({
   transformers: [transformerDirectives(), transformerVariantGroup()],
   theme: {
     colors: {
-      paper: 'var(--c-bg)',
-      surface: 'var(--c-surface)',
-      tint: 'var(--c-tint)',
+      bg: 'var(--c-bg)',
+      subtle: 'var(--c-subtle)',
       ink: 'var(--c-ink)',
       muted: 'var(--c-muted)',
       faint: 'var(--c-faint)',
-      prussian: {
-        DEFAULT: 'var(--c-prussian)',
-        deep: 'var(--c-prussian-deep)',
-        soft: 'var(--c-prussian-soft)',
-      },
-      sakura: {
-        DEFAULT: 'var(--c-sakura)',
-        soft: 'var(--c-sakura-soft)',
-      },
-      ochre: 'var(--c-ochre)',
-      rule: 'var(--c-rule)',
+      line: 'var(--c-line)',
+      accent: 'var(--c-accent)',
+      cobalt: 'var(--c-cobalt)',
     },
     fontFamily: {
-      serif: 'var(--font-serif)',
       sans: 'var(--font-sans)',
+      serif: 'var(--font-serif)',
       mono: 'var(--font-mono)',
     },
   },

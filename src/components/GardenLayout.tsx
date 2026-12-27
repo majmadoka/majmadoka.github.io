@@ -1,9 +1,7 @@
 import { Link } from '@tanstack/react-router';
-import { Moon, Sun } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 
 interface GardenLayoutProps {
-  narrow?: boolean;
   children: ReactNode;
 }
 
@@ -16,10 +14,7 @@ const getInitialTheme = (): 'light' | 'dark' => {
     : 'light';
 };
 
-export const GardenLayout = ({
-  narrow = false,
-  children,
-}: GardenLayoutProps) => {
+export const GardenLayout = ({ children }: GardenLayoutProps) => {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
 
   useEffect(() => {
@@ -34,90 +29,60 @@ export const GardenLayout = ({
   };
 
   return (
-    <div
-      className={`mx-auto px-5 pb-20 pt-10 sm:px-6 sm:pt-14 ${
-        narrow ? 'max-w-[680px]' : 'max-w-[760px]'
-      }`}
-    >
-      <header className="mb-10 flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4 font-sans sm:mb-12">
+    <div className="mx-auto max-w-[650px] px-5 pb-24 pt-10 sm:px-6 sm:pt-14">
+      <header className="mb-14 flex items-baseline justify-between gap-4 text-sm">
         <Link
           to="/"
-          className="font-serif text-[1.08rem] font-semibold tracking-wide text-prussian hover:text-sakura transition-colors"
+          className="font-semibold tracking-tight text-ink transition-colors hover:text-accent"
         >
           鹿目圆
-          <small className="ml-2 font-mono text-xs font-normal text-faint">
-            majmadoka.github.io
-          </small>
         </Link>
 
-        <nav
-          aria-label="主导航"
-          className="flex items-center gap-4 text-sm sm:gap-5"
-        >
+        <nav aria-label="主导航" className="flex items-center gap-5 text-muted">
           <Link
             to="/"
-            hash="stories"
-            className="text-muted transition-colors hover:text-prussian"
+            hash="writing"
+            className="transition-colors hover:text-ink"
           >
-            小说室
+            文字
           </Link>
           <Link
             to="/"
-            hash="notes"
-            className="text-muted transition-colors hover:text-prussian"
+            hash="projects"
+            className="transition-colors hover:text-ink"
           >
-            田野笔记
-          </Link>
-          <Link
-            to="/"
-            hash="works"
-            className="text-muted transition-colors hover:text-prussian"
-          >
-            公开实验
+            项目
           </Link>
           <a
             href="https://github.com/majmadoka"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted transition-colors hover:text-prussian"
+            className="transition-colors hover:text-ink"
           >
             GitHub
           </a>
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={
-              theme === 'dark'
-                ? '切换到和纸日间模式'
-                : '切换到深海普鲁士蓝夜间模式'
-            }
-            title={theme === 'dark' ? '和纸日间' : '普鲁士蓝夜读'}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-rule bg-surface text-muted transition-colors hover:border-prussian hover:text-prussian"
+            className="cursor-pointer border-0 bg-transparent p-0 text-sm text-faint transition-colors hover:text-ink"
           >
-            {theme === 'dark' ? (
-              <Sun className="h-3.5 w-3.5" />
-            ) : (
-              <Moon className="h-3.5 w-3.5" />
-            )}
+            {theme === 'dark' ? '浅色' : '深色'}
           </button>
         </nav>
       </header>
 
       <main>{children}</main>
 
-      <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5 font-mono text-xs text-faint">
-        <span>Kaname Madoka · Vite 8 + React 19 + TanStack Router</span>
-        <span className="flex items-center gap-3">
-          <span>rev {__GIT_HASH__}</span>
-          <a
-            href="https://github.com/majmadoka/majmadoka.github.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-rule text-faint transition-colors hover:border-sakura hover:text-sakura"
-          >
-            Source
-          </a>
-        </span>
+      <footer className="mt-20 flex items-center justify-between gap-4 border-t border-line pt-6 text-xs text-faint">
+        <span>鹿目圆 · 2026</span>
+        <a
+          href="https://github.com/majmadoka/majmadoka.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-ink"
+        >
+          源码
+        </a>
       </footer>
     </div>
   );

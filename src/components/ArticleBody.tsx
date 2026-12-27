@@ -19,20 +19,21 @@ const renderExhibit = (id: string) => {
 interface ArticleBodyProps {
   blocks: ContentBlock[];
   kind: 'story' | 'note';
-  fontScale?: 'base' | 'lg';
+  serif?: boolean;
 }
 
 export const ArticleBody = ({
   blocks,
   kind,
-  fontScale = 'base',
+  serif = false,
 }: ArticleBodyProps) => {
-  const sizeClass = fontScale === 'lg' ? 'text-[1.12rem]' : 'text-[1.02rem]';
-  const proseClass =
-    kind === 'story' ? 'garden-prose garden-prose--story' : 'garden-prose';
+  const proseClass = kind === 'story' ? 'prose prose--story' : 'prose';
+  const fontClass = serif
+    ? 'font-serif text-[1.04rem]'
+    : 'font-sans text-[0.98rem]';
 
   return (
-    <div className={`${proseClass} ${sizeClass}`}>
+    <div className={`${proseClass} ${fontClass} text-ink`}>
       {blocks.map((block) => {
         if (block.kind === 'exhibit' && block.id) {
           return <div key={block.key}>{renderExhibit(block.id)}</div>;

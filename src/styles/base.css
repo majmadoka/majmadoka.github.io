@@ -1,45 +1,33 @@
 :root,
 [data-theme="light"] {
-  --c-bg: #faf7f2;
-  --c-surface: #ffffff;
-  --c-tint: #f3efe7;
-  --c-ink: #22252a;
-  --c-muted: #5b616b;
-  --c-faint: #8a9099;
-  --c-prussian: #1b3b5a;
-  --c-prussian-deep: #10273d;
-  --c-prussian-soft: #eef3f7;
-  --c-sakura: #c56b82;
-  --c-sakura-soft: #fbf1f3;
-  --c-ochre: #9a7b4f;
-  --c-rule: #e4ddd2;
-  --c-dot: rgba(27, 59, 90, 0.035);
+  --c-bg: #ffffff;
+  --c-subtle: #f7f7f7;
+  --c-ink: #171717;
+  --c-muted: #525252;
+  --c-faint: #8a8a8a;
+  --c-line: #e5e5e5;
+  --c-accent: #d6336c;
+  --c-cobalt: #1d4ed8;
 }
 
 [data-theme="dark"] {
-  --c-bg: #0f1822;
-  --c-surface: #162230;
-  --c-tint: #1b2939;
-  --c-ink: #e7ecf2;
-  --c-muted: #a6b3c2;
-  --c-faint: #758599;
-  --c-prussian: #8ab8e6;
-  --c-prussian-deep: #d2e4f7;
-  --c-prussian-soft: rgba(138, 184, 230, 0.12);
-  --c-sakura: #e291a6;
-  --c-sakura-soft: rgba(226, 145, 166, 0.13);
-  --c-ochre: #d1b284;
-  --c-rule: #25364a;
-  --c-dot: rgba(138, 184, 230, 0.045);
+  --c-bg: #111111;
+  --c-subtle: #1a1a1a;
+  --c-ink: #ededed;
+  --c-muted: #a1a1a1;
+  --c-faint: #6e6e6e;
+  --c-line: #262626;
+  --c-accent: #f07aa3;
+  --c-cobalt: #60a5fa;
 }
 
 :root {
-  --font-serif:
-    "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia,
-    "Times New Roman", serif;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-    "Noto Sans SC", "Segoe UI", sans-serif;
+    "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-serif:
+    "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia,
+    serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -53,94 +41,89 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-serif);
-  line-height: 1.9;
-  background-image: radial-gradient(var(--c-dot) 1px, transparent 0);
-  background-size: 28px 28px;
+  font-family: var(--font-sans);
+  line-height: 1.75;
 }
 
 a {
-  color: var(--c-prussian);
+  color: inherit;
   text-decoration: none;
 }
 
-/* Prose typography for compiled Markdown */
-.garden-prose p {
+.prose p {
   margin: 0 0 1.25em;
-  text-align: justify;
-  line-height: 1.92;
+  line-height: 1.85;
 }
 
-.garden-prose--story p {
+.prose--story p {
   text-indent: 2em;
-  margin-bottom: 1.05em;
+  margin-bottom: 1em;
+  line-height: 1.95;
 }
 
-.garden-prose--story blockquote p {
+.prose--story blockquote p {
   text-indent: 0;
-  margin-bottom: 0.55em;
+  margin-bottom: 0.5em;
 }
 
-.garden-prose--story blockquote p:last-child {
+.prose--story blockquote p:last-child {
   margin-bottom: 0;
 }
 
-.garden-prose h2 {
-  margin: 2.1em 0 0.75em;
-  font-size: 1.24rem;
+.prose h2 {
+  margin: 2.2em 0 0.75em;
+  font-size: 1.15rem;
   font-weight: 600;
-  color: var(--c-prussian);
-  letter-spacing: 0.02em;
+  color: var(--c-ink);
 }
 
-.garden-prose ul {
-  padding-left: 1.35em;
-  margin: 0 0 1.3em;
+.prose ul {
+  padding-left: 1.3em;
+  margin: 0 0 1.25em;
 }
 
-.garden-prose li {
-  margin-bottom: 0.55em;
+.prose li {
+  margin-bottom: 0.45em;
 }
 
-.garden-prose hr {
+.prose hr {
   border: none;
+  border-top: 1px solid var(--c-line);
   margin: 2.2em 0;
-  text-align: center;
 }
 
-.garden-prose hr::after {
-  content: "·  ·  ·";
-  color: var(--c-faint);
-  letter-spacing: 0.5em;
-  font-size: 0.9rem;
-}
-
-.garden-prose blockquote {
+.prose blockquote {
   margin: 1.5em 0;
-  padding: 14px 18px;
-  background: var(--c-tint);
-  border-left: 3px solid var(--c-prussian);
-  border-radius: 0 6px 6px 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 2px solid var(--c-line);
   color: var(--c-muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
-.garden-prose blockquote strong {
-  color: var(--c-prussian-deep);
+.prose blockquote strong {
+  color: var(--c-ink);
+  font-weight: 600;
 }
 
-.garden-prose code {
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--c-line);
+}
+
+.prose a:hover {
+  color: var(--c-accent);
+  text-decoration-color: var(--c-accent);
+}
+
+.prose code {
   font-family: var(--font-mono);
   font-size: 0.86em;
   padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--c-tint);
-  color: var(--c-prussian);
+  border-radius: 3px;
+  background: var(--c-subtle);
 }
