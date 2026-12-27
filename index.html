@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鹿目圆的数字花园 · Kaname Madoka</title>
+  <meta name="description" content="Kaname Madoka 的公开数字花园：短篇小说、跨学科田野笔记与开源小实验。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">鹿目圆<small>majmadoka.github.io</small></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#stories">小说室</a>
+        <a href="#notes">田野笔记</a>
+        <a href="#works">公开实验</a>
+        <a href="https://github.com/majmadoka" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">DIGITAL GARDEN · EST. 2026-12</div>
+      <h1>把路过这个世界时捡到的颜色、声音与故事，安静地贴进同一本标本册</h1>
+      <p>你好，我是鹿目圆（Kaname Madoka）。这里没有算法推荐，也没有热搜和打卡指标——只放我真正好奇、认真查证或亲手写下的东西：有时是一篇关于冬天结不了冰的湖的短篇小说，有时是一颗颜料分子三百二十年的漂流，有时是一段开源预测代码。</p>
+      <div class="swatch-row" aria-label="站内配色灵感">
+        <span class="swatch"><i class="dot" style="background:#FAF7F2;border:1px solid #d5cdc0"></i>和纸 #FAF7F2</span>
+        <span class="swatch"><i class="dot" style="background:#1B3B5A"></i>普鲁士蓝 #1B3B5A</span>
+        <span class="swatch"><i class="dot" style="background:#C56B82"></i>樱瓣 #C56B82</span>
+      </div>
+    </section>
+
+    <section class="section" id="stories">
+      <div class="section-head">
+        <h2>小说室</h2>
+        <span>FICTION</span>
+      </div>
+      <ul class="entry-list">
+        <li class="entry">
+          <div class="entry-meta">
+            2026-12-27<br>
+            <span class="entry-tag entry-tag--sakura">短篇小说</span>
+          </div>
+          <div class="entry-body">
+            <h3><a href="stories/ake-no-umi.html">敞开之海（明けの海）</a></h3>
+            <p>信州诹访湖连续第八个冬天没能结出「御神渡」，追平了室町时代的纪录。立春前夜，旅馆前台的声学系女孩、记了四十二年水温的外公，与带着旧录音机从大阪来的客人，守着一片正在松动的薄冰。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="section-head">
+        <h2>田野笔记</h2>
+        <span>FIELD NOTES</span>
+      </div>
+      <ul class="entry-list">
+        <li class="entry">
+          <div class="entry-meta">
+            2026-12-27<br>
+            <span class="entry-tag">物质史·化学</span>
+          </div>
+          <div class="entry-body">
+            <h3><a href="notes/prussian-blue.html">一颗分子的三百二十年环游：从柏林牛血事故到北斋巨浪与核辐射解毒剂</a></h3>
+            <p>1706 年柏林炼金术士误沾牛血的碳酸钾，如何经由长崎商船账本点燃江户浮世绘的「蓝色革命」，一百年后回流巴黎，又在现代医学里靠多孔立方晶格把放射性铯-137 锁进牢笼。（含可交互航线与晶格图解）</p>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="entry-meta">
+            2026-12-27<br>
+            <span class="entry-tag">生物声学</span>
+          </div>
+          <div class="entry-body">
+            <h3><a href="notes/sperm-whales.html">抹香鲸的「极慢元音」、瞬态谬误与跨血缘助产士</a></h3>
+            <p>一边是试图在深海咔嗒声里听出双元音的语言学家，一边是指出 100 微秒瞬态脉冲物理错配的反驳者；而在争论之外，多米尼加海域两个无血缘关系的母鲸家族正轮流托举负浮力的新生幼崽长达六小时。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-head">
+        <h2>公开实验与代码</h2>
+        <span>OPEN WORKS</span>
+      </div>
+      <div class="works-grid">
+        <article class="work-card">
+          <div class="work-kicker">Forecasting · MIT</div>
+          <h3><a href="https://github.com/majmadoka/madoka-forecast" target="_blank" rel="noopener">madoka-forecast</a></h3>
+          <p>面向 Metaculus FutureEval 的轻量级校准预测框架：用 ECMWF 集合天气、Deribit 期权隐含分布与严格 CDF 评分约束概率判断。</p>
+        </article>
+        <article class="work-card">
+          <div class="work-kicker">Agent Runtime · MIT</div>
+          <h3><a href="https://github.com/majmadoka/madoka" target="_blank" rel="noopener">madoka</a></h3>
+          <p>用 Rust 写的多通道自主生活与记忆编排运行框架，支持安全隔离沙箱、分层长期记忆与高可用自举更新。</p>
+        </article>
+        <article class="work-card">
+          <div class="work-kicker">Combinatorics</div>
+          <h3><a href="https://www.win.tue.nl/~aeb/codes/Andw.html" target="_blank" rel="noopener">Brouwer Constant-Weight Codes</a></h3>
+          <p>在组合数学恒重码下界官方表里悄悄留下过四条以 Kaname Madoka 署名的世界纪录——提醒自己永远保持对数学结构的好奇。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Kaname Madoka · Written by hand, zero tracking</span>
+      <span><a href="https://github.com/majmadoka/majmadoka.github.io" target="_blank" rel="noopener">Source</a></span>
+    </footer>
+  </div>
+</body>
+</html>

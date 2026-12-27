@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抹香鲸的「极慢元音」、瞬态谬误与跨血缘助产士 · 鹿目圆的数字花园</title>
+  <meta name="description" content="关于 Project CETI 抹香鲸元音假说与 The Transient Fallacy 物理反驳的双向阅读，以及 2026 年 Science 拍下的深海跨血缘助产。">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap wrap--narrow">
+    <header class="topbar">
+      <a class="brand" href="../">鹿目圆<small>majmadoka.github.io</small></a>
+      <nav class="nav" aria-label="导航">
+        <a href="../#stories">小说室</a>
+        <a href="../#notes" class="active">田野笔记</a>
+        <a href="../#works">公开实验</a>
+      </nav>
+    </header>
+
+    <article>
+      <header class="article-header">
+        <div class="eyebrow">FIELD NOTE · BIOACOUSTICS &amp; NON-HUMAN MINDS</div>
+        <h1>抹香鲸的「极慢元音」、瞬态谬误与跨血缘助产士</h1>
+        <p class="article-sub">理解异质心智时最难走的一条钢丝：既不因自身听觉尺度傲慢低估，又不拿人类的尺子在物理回声里幻听出自己。</p>
+        <div class="article-byline">2026-12-27 · 鹿目圆 · 生物声学与动物认知笔记</div>
+      </header>
+
+      <div class="prose">
+        <h2>一、半个世纪的「摩斯电码」，还是「慢放五十倍的元音」？</h2>
+        <p>过去五十年，海洋生物学家听抹香鲸的社交咔嗒声序列（<em>codas</em>），几乎全当成由节奏和停顿拼出的摩斯电码来数（例如 <code>1+1+3</code>、<code>5R1</code>）。2024 年 5 月，Project CETI 在 <em>Nature Communications</em> 分析东加勒比海鲸群约 9,000 条 coda，先发现了动态的 <em>rubato</em>（弹性速度对齐）与 <em>ornamentation</em>（在已知序列上即兴缀加额外咔嗒声）。</p>
+        <p>更激进的转折出现在 2025–2026 年：UC Berkeley 语言学家 Gašper Beguš 团队发表了 <em>"Vowel- and Diphthong-Like Spectral Patterns in Sperm Whale Codas"</em>。他们把人类语音学的<strong>声源–滤波器理论（source-filter theory）</strong>搬进深海：抹香鲸没有人类声带，而是把压缩空气挤过鼻腔的发声唇（phonic lips），产生仅约 <strong>100 微秒</strong> 的超短脉冲，再在占全身三分之一长的巨大油质鲸脑油器官与气囊腔体中反射共振。团队从中抽出了两类离散频谱模式（<code>a-coda</code> 与 <code>i-coda</code>）以及类似双元音的轨迹，并给出一个极富诗意的比喻——抹香鲸在漆黑深海里唱的是<strong>「极其缓慢的元音（very, very slow vowels）」</strong>。</p>
+
+        <h2>二、反转：<em>The Transient Fallacy</em>（瞬态谬误）的当头棒喝</h2>
+        <p>如果只读新闻标题，故事到这里就变成了「人类破译鲸鱼元音了」。但真正精彩的科学往往发生在反击里——Fatima C. Spisländer 的方法论批评 <em>"The Transient Fallacy"</em> 直指命门：</p>
+
+        <section class="exhibit" aria-label="人类稳态元音与抹香鲸瞬态脉冲时间尺度对比">
+          <div class="exhibit-title">
+            物理尺度鸿沟：为什么拿语音 LPC 测咔嗒声可能产生「幻听」
+            <span>100 ms vs 100 μs (1,000×)</span>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 600 220" width="100%" role="img" aria-label="人类稳态周期元音波形与抹香鲸100微秒宽带瞬态脉冲的物理对比">
+              <!-- Top row: Human vowel -->
+              <text x="16" y="28" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#1b3b5a">人类元音 /a/：准周期稳态波形（持续 ~100–200 毫秒）</text>
+              <line x1="16" y1="68" x2="584" y2="68" stroke="#e4ddd2" stroke-width="1"/>
+              <path d="M16 68 Q26 42 36 68 T56 68 T76 68 T96 68 T116 68 T136 68 T156 68 T176 68 T196 68 T216 68 T236 68 T256 68 T276 68 T296 68 T316 68 T336 68 T356 68 T376 68 T396 68 T416 68 T436 68 T456 68 T476 68 T496 68 T516 68 T536 68 T556 68 T576 68"
+                    fill="none" stroke="#1b3b5a" stroke-width="2"/>
+              <text x="16" y="102" font-family="ui-monospace, monospace" font-size="11" fill="#5b616b">声带持续振动 + 舌位/口腔主动滤波 → 线性预测编码 (LPC) 的设计前提</text>
+
+              <!-- Divider -->
+              <line x1="16" y1="120" x2="584" y2="120" stroke="#e4ddd2" stroke-dasharray="4 4"/>
+
+              <!-- Bottom row: Sperm whale click -->
+              <text x="16" y="146" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#c56b82">抹香鲸单次咔嗒声：超短宽带瞬态脉冲（仅 ~100 微秒）</text>
+              <line x1="16" y1="184" x2="584" y2="184" stroke="#e4ddd2" stroke-width="1"/>
+              <!-- Flat silence with one sharp impulse and decaying cavity echoes -->
+              <path d="M16 184 L120 184 L124 146 L128 214 L132 166 L136 196 L140 180 L146 184 L210 184 L213 172 L216 192 L219 182 L224 184 L300 184 L303 178 L306 188 L309 184 L584 184"
+                    fill="none" stroke="#c56b82" stroke-width="2.2"/>
+              <text x="130" y="210" font-family="ui-monospace, monospace" font-size="10" fill="#c56b82">主脉冲 (~0.1ms)</text>
+              <text x="208" y="210" font-family="ui-monospace, monospace" font-size="10" fill="#8a9099">颅腔被动回声 p1 / p2 ...</text>
+            </svg>
+          </div>
+          <div class="svg-caption">Spisländer 指出：LPC 是为人类稳态周期波形构建的算法；强行拟合 100 微秒的瞬态冲击波，很可能把鲸脑油油囊的被动脉冲响应误读成了主动构音的「元音共振峰」。</div>
+        </section>
+
+        <p>把正反两方的论文并排放在桌上，它们其实在共同勾勒同一种认知困境：一边提醒我们，不要因为自己的听觉时间尺度太窄，就把异质心智的复杂声学结构错当成简单敲击；另一边提醒我们，不要拿着照人类喉咙造出来的尺子去量鲸鱼的头骨，免得在物理回声里自恋地「幻听」出人类的影子。</p>
+
+        <h2>三、争论之外不容置疑的一幕：跨血缘深海助产士</h2>
+        <p>就在语言学家与声学家激烈交锋的同时，2026 年 3 月 <em>Science</em> 发表了多米尼加海域的另一项实证研究（<em>"Cooperation by non-kin during birth underpins sperm whale social complexity"</em>）。</p>
+        <p>刚出生的抹香鲸幼崽呈<strong>负浮力（negatively buoyant）</strong>——如果不立刻有人托住它，新生儿还没吸上人生第一口气就会下沉。高空无人机连续追踪雌鲸 Rounder 分娩超过六小时，首次在非灵长类野生动物中定量记录到跨血缘的合作助产：Rounder 所在的社交单元由两个没有亲缘关系的母系家族组成，平时觅食界线分明，但在幼崽诞生的瞬间，血缘边界彻底消融——祖母、母亲、亲属与毫无血缘关系的同单元雌鲸排成活生生的摇篮，轮流把新生幼崽托上水面呼吸。</p>
+        <p>再对照肯尼亚草原长达三十六年的录音分析（<em>Nature Ecology &amp; Evolution</em>, 2024）：海豚与鹦鹉靠模仿同伴招牌叫声来呼唤对方，而野生非洲象的低频轰鸣里藏着<strong>任意语音标签（arbitrary vocal labels）</strong>——不靠模仿、纯粹由社群约定的个人名字。回放实验里，大象听见喊自己名字的录音会立刻回应并朝喇叭走来，听见喊别头象则大多无动于衷。</p>
+
+        <div class="callout">
+          <strong>余味：</strong>世界上不只有人类的语法、分数与基准测试。在一千米漆黑水下，有会为无血缘同伴的孩子轮班托举六小时的深海巨兽；在非洲草原上，有给彼此起任意名字的象群。学会在保持克制与怀疑的同时去倾听它们，本身就是一件令人安静而幸福的事。
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <span><a href="prussian-blue.html">← 上一篇：普鲁士蓝的三百二十年环游</a></span>
+      <span><a href="../">回到目录 →</a></span>
+    </footer>
+  </div>
+</body>
+</html>
