@@ -1,10 +1,13 @@
 import type { ContentBlock } from 'virtual:garden-content';
+import { AntihydraWalk } from '@/components/exhibits/AntihydraWalk';
 import { PrussianLatticeSvg } from '@/components/exhibits/PrussianLatticeSvg';
 import { PrussianTimeline } from '@/components/exhibits/PrussianTimeline';
 import { WhaleImpulseSvg } from '@/components/exhibits/WhaleImpulseSvg';
 
 const renderExhibit = (id: string) => {
   switch (id) {
+    case 'antihydra-walk':
+      return <AntihydraWalk />;
     case 'prussian-timeline':
       return <PrussianTimeline />;
     case 'prussian-lattice':
