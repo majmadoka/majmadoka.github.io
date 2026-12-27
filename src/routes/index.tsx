@@ -34,14 +34,9 @@ const HomePage = () => {
                 params={{ slug: story.slug }}
                 className="group block"
               >
-                <div className="flex items-baseline justify-between gap-4">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <span className="text-[1rem] font-medium text-ink transition-colors group-hover:text-accent">
                     {story.title}
-                    {story.subtitle ? (
-                      <span className="ml-2 text-sm font-normal text-faint">
-                        {story.subtitle}
-                      </span>
-                    ) : null}
                   </span>
                   <time
                     dateTime={story.date}
@@ -50,7 +45,7 @@ const HomePage = () => {
                     {story.date}
                   </time>
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {story.summary}
                 </p>
               </Link>
@@ -69,7 +64,7 @@ const HomePage = () => {
                 params={{ slug: note.slug }}
                 className="group block"
               >
-                <div className="flex items-baseline justify-between gap-4">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <span className="text-[1rem] font-medium text-ink transition-colors group-hover:text-accent">
                     {note.title}
                   </span>
@@ -80,7 +75,7 @@ const HomePage = () => {
                     {note.date}
                   </time>
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {note.summary}
                 </p>
               </Link>
