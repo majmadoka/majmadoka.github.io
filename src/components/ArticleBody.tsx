@@ -2,6 +2,7 @@ import type { ContentBlock } from 'virtual:garden-content';
 import { AntihydraWalk } from '@/components/exhibits/AntihydraWalk';
 import { PrussianLatticeSvg } from '@/components/exhibits/PrussianLatticeSvg';
 import { PrussianTimeline } from '@/components/exhibits/PrussianTimeline';
+import { TuningLab } from '@/components/exhibits/TuningLab';
 import { WhaleImpulseSvg } from '@/components/exhibits/WhaleImpulseSvg';
 
 const renderExhibit = (id: string) => {
@@ -12,6 +13,8 @@ const renderExhibit = (id: string) => {
       return <PrussianTimeline />;
     case 'prussian-lattice':
       return <PrussianLatticeSvg />;
+    case 'tuning-lab':
+      return <TuningLab />;
     case 'whale-impulse':
       return <WhaleImpulseSvg />;
     default:
