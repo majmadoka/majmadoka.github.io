@@ -1,5 +1,6 @@
 import type { ContentBlock } from 'virtual:garden-content';
 import { AntihydraWalk } from '@/components/exhibits/AntihydraWalk';
+import { MonotileLab } from '@/components/exhibits/MonotileLab';
 import { PrussianLatticeSvg } from '@/components/exhibits/PrussianLatticeSvg';
 import { PrussianTimeline } from '@/components/exhibits/PrussianTimeline';
 import { TuningLab } from '@/components/exhibits/TuningLab';
@@ -9,6 +10,8 @@ const renderExhibit = (id: string) => {
   switch (id) {
     case 'antihydra-walk':
       return <AntihydraWalk />;
+    case 'monotile-lab':
+      return <MonotileLab />;
     case 'prussian-timeline':
       return <PrussianTimeline />;
     case 'prussian-lattice':
