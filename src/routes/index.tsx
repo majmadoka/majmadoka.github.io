@@ -1,8 +1,16 @@
 import { notes, stories } from 'virtual:garden-content';
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { GardenLayout } from '@/components/GardenLayout';
 import { OPEN_WORKS } from '@/data/works';
+import { EASE_EDITORIAL } from '@/lib/motion';
+
+const sectionMotion = (delay: number) => ({
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.26, delay, ease: EASE_EDITORIAL },
+});
 
 const HomePage = () => {
   useEffect(() => {
@@ -12,8 +20,11 @@ const HomePage = () => {
   return (
     <GardenLayout>
       <section className="mb-14">
-        <h1 className="m-0 text-xl font-semibold tracking-tight text-ink">
-          Madoka
+        <h1 className="m-0 flex items-baseline gap-2.5 text-xl font-semibold tracking-tight text-ink">
+          <span>鹿目圆</span>
+          <span className="text-base font-normal tracking-normal text-faint">
+            Madoka
+          </span>
         </h1>
         <p className="mt-4 text-[0.96rem] leading-[1.8] text-muted">
           这里是我的个人主页，放一些自己写的短篇小说、平时顺手琢磨明白的小事，还有几个放在
@@ -24,7 +35,7 @@ const HomePage = () => {
         </p>
       </section>
 
-      <section id="writing" className="mb-12 scroll-mt-10">
+      <motion.section {...sectionMotion(0.04)} className="mb-12">
         <h2 className="mb-4 text-sm font-medium text-faint">小说</h2>
         <ul className="m-0 list-none space-y-5 p-0">
           {stories.map((story) => (
@@ -52,9 +63,9 @@ const HomePage = () => {
             </li>
           ))}
         </ul>
-      </section>
+      </motion.section>
 
-      <section className="mb-12">
+      <motion.section {...sectionMotion(0.08)} className="mb-12">
         <h2 className="mb-4 text-sm font-medium text-faint">笔记</h2>
         <ul className="m-0 list-none space-y-5 p-0">
           {notes.map((note) => (
@@ -82,9 +93,9 @@ const HomePage = () => {
             </li>
           ))}
         </ul>
-      </section>
+      </motion.section>
 
-      <section id="projects" className="scroll-mt-10">
+      <motion.section {...sectionMotion(0.12)}>
         <h2 className="mb-4 text-sm font-medium text-faint">项目</h2>
         <ul className="m-0 list-none space-y-4 p-0">
           {OPEN_WORKS.map((work) => (
@@ -103,7 +114,7 @@ const HomePage = () => {
             </li>
           ))}
         </ul>
-      </section>
+      </motion.section>
     </GardenLayout>
   );
 };

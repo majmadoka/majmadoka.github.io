@@ -8,16 +8,6 @@
       name="description"
       content="Madoka 的个人主页，放短篇小说、笔记和公开项目。"
     />
-    <script>
-      (() => {
-        try {
-          const saved = localStorage.getItem('garden-theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { EASE_EDITORIAL, TAB_SPRING } from '@/lib/motion';
 
 interface StepPoint {
   k: number;
@@ -117,26 +119,40 @@ export const AntihydraWalk = () => {
             role="tab"
             aria-selected={mode === 'antihydra'}
             onClick={() => setMode('antihydra')}
-            className={`-mb-[11px] cursor-pointer border-0 border-b-2 bg-transparent px-0 pb-2 text-xs transition-colors ${
+            className={`relative -mb-[11px] cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
               mode === 'antihydra'
-                ? 'border-accent font-medium text-ink'
-                : 'border-transparent text-faint hover:text-ink'
+                ? 'font-medium text-ink'
+                : 'text-faint hover:text-ink'
             }`}
           >
             真实起点（从 8 开始，至今未停）
+            {mode === 'antihydra' ? (
+              <motion.span
+                layoutId="antihydra-mode-underline"
+                transition={TAB_SPRING}
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
+              />
+            ) : null}
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'halting10'}
             onClick={() => setMode('halting10')}
-            className={`-mb-[11px] cursor-pointer border-0 border-b-2 bg-transparent px-0 pb-2 text-xs transition-colors ${
+            className={`relative -mb-[11px] cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
               mode === 'halting10'
-                ? 'border-accent font-medium text-ink'
-                : 'border-transparent text-faint hover:text-ink'
+                ? 'font-medium text-ink'
+                : 'text-faint hover:text-ink'
             }`}
           >
             对照组（从 10 开始，第 7 轮停机）
+            {mode === 'halting10' ? (
+              <motion.span
+                layoutId="antihydra-mode-underline"
+                transition={TAB_SPRING}
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
+              />
+            ) : null}
           </button>
         </div>
 
@@ -147,13 +163,20 @@ export const AntihydraWalk = () => {
                 key={step}
                 type="button"
                 onClick={() => setHorizon(step)}
-                className={`cursor-pointer border-0 bg-transparent p-0 font-mono text-xs transition-colors ${
+                className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 font-mono text-xs transition-colors ${
                   horizon === step
-                    ? 'font-semibold text-ink underline underline-offset-4'
+                    ? 'font-semibold text-ink'
                     : 'text-faint hover:text-ink'
                 }`}
               >
                 {step} 轮
+                {horizon === step ? (
+                  <motion.span
+                    layoutId="antihydra-horizon-underline"
+                    transition={TAB_SPRING}
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
+                  />
+                ) : null}
               </button>
             ))}
           </div>
@@ -229,20 +252,28 @@ export const AntihydraWalk = () => {
             />
           )}
 
-          <path
+          <motion.path
+            key={`path-${mode}-${horizon}`}
             d={pathD}
             fill="none"
             stroke={
               mode === 'antihydra' ? 'var(--c-cobalt)' : 'var(--c-accent)'
             }
             strokeWidth="2"
+            initial={{ pathLength: 0.12, opacity: 0.4 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
           />
 
-          <circle
+          <motion.circle
+            key={`dot-${mode}-${horizon}`}
             cx={xOf(last.k)}
             cy={yOf(last.b)}
             r="3.5"
             fill={last.halted ? 'var(--c-accent)' : 'var(--c-cobalt)'}
+            initial={{ opacity: 0, scale: 0.2 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2, delay: 0.22, ease: EASE_EDITORIAL }}
           />
 
           <text

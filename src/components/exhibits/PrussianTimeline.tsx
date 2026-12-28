@@ -1,4 +1,6 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
+import { PANEL_TRANSITION, TAB_SPRING } from '@/lib/motion';
 
 interface StopItem {
   id: string;
@@ -60,22 +62,39 @@ export const PrussianTimeline = () => {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveId(stop.id)}
-              className={`-mb-px cursor-pointer border-0 border-b-2 bg-transparent px-0 pb-2 text-xs transition-colors ${
-                selected
-                  ? 'border-accent font-medium text-ink'
-                  : 'border-transparent text-faint hover:text-ink'
+              className={`relative -mb-px cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
+                selected ? 'font-medium text-ink' : 'text-faint hover:text-ink'
               }`}
             >
               {stop.label}
+              {selected ? (
+                <motion.span
+                  layoutId="prussian-tab-underline"
+                  transition={TAB_SPRING}
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
+                />
+              ) : null}
             </button>
           );
         })}
       </div>
 
-      <p className="m-0 mb-1.5 text-sm font-semibold text-ink">
-        {current.title}
-      </p>
-      <p className="m-0 text-sm leading-relaxed text-muted">{current.desc}</p>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={current.id}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -3 }}
+          transition={PANEL_TRANSITION}
+        >
+          <p className="m-0 mb-1.5 text-sm font-semibold text-ink">
+            {current.title}
+          </p>
+          <p className="m-0 text-sm leading-relaxed text-muted">
+            {current.desc}
+          </p>
+        </motion.div>
+      </AnimatePresence>
     </figure>
   );
 };

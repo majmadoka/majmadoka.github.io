@@ -1,4 +1,6 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { PANEL_TRANSITION, TAB_SPRING } from '@/lib/motion';
 
 type Pt = readonly [number, number];
 type Mat = readonly [number, number, number, number, number, number];
@@ -601,24 +603,38 @@ export const MonotileLab = () => {
           <button
             type="button"
             onClick={() => setTab('tiling')}
-            className={`cursor-pointer border-0 bg-transparent p-0 pb-0.5 transition-colors ${
+            className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
               tab === 'tiling'
-                ? 'border-b border-ink font-medium text-ink'
+                ? 'font-medium text-ink'
                 : 'text-muted hover:text-ink'
             }`}
           >
             拼出 Hat 铺砖
+            {tab === 'tiling' ? (
+              <motion.span
+                layoutId="monotile-tab-underline"
+                transition={TAB_SPRING}
+                className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
+              />
+            ) : null}
           </button>
           <button
             type="button"
             onClick={() => setTab('family')}
-            className={`cursor-pointer border-0 bg-transparent p-0 pb-0.5 transition-colors ${
+            className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
               tab === 'family'
-                ? 'border-b border-ink font-medium text-ink'
+                ? 'font-medium text-ink'
                 : 'text-muted hover:text-ink'
             }`}
           >
             把瓷砖慢慢变形
+            {tab === 'family' ? (
+              <motion.span
+                layoutId="monotile-tab-underline"
+                transition={TAB_SPRING}
+                className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
+              />
+            ) : null}
           </button>
         </div>
 
@@ -629,20 +645,27 @@ export const MonotileLab = () => {
                 key={lv}
                 type="button"
                 onClick={() => setLevel(lv)}
-                className={`cursor-pointer border-0 bg-transparent p-0 transition-colors ${
+                className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
                   level === lv
-                    ? 'font-semibold text-ink underline underline-offset-4'
+                    ? 'font-semibold text-ink'
                     : 'text-muted hover:text-ink'
                 }`}
               >
                 第 {lv} 层 ({lv === 0 ? '4' : lv === 1 ? '25' : '169'} 块)
+                {level === lv ? (
+                  <motion.span
+                    layoutId="monotile-level-underline"
+                    transition={TAB_SPRING}
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
+                  />
+                ) : null}
               </button>
             ))}
             <span className="text-line">|</span>
             <button
               type="button"
               onClick={() => setShowMeta((v) => !v)}
-              className="cursor-pointer border-0 bg-transparent p-0 text-muted transition-colors hover:text-ink"
+              className="cursor-pointer border-0 bg-transparent px-0 pb-1 text-muted transition-colors hover:text-ink"
             >
               {showMeta ? '隐藏分组框' : '显示分组框'}
             </button>
@@ -653,7 +676,7 @@ export const MonotileLab = () => {
               <button
                 type="button"
                 onClick={() => setCurved((v) => !v)}
-                className={`cursor-pointer border-0 bg-transparent p-0 transition-colors ${
+                className={`cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
                   curved
                     ? 'font-semibold text-ink underline underline-offset-4'
                     : 'text-muted hover:text-ink'
@@ -666,155 +689,196 @@ export const MonotileLab = () => {
         )}
       </div>
 
-      {tab === 'tiling' ? (
-        <div className="mt-4">
-          <div className="flex justify-center">
-            <svg
-              viewBox={patch.viewBox}
-              className="h-[290px] w-full max-w-[540px]"
-              role="img"
-              aria-label={`Hat 非周期单瓷砖第 ${level} 级替换铺砖，共 ${patch.total} 块`}
-            >
-              {patch.tiles.map((t) => (
-                <polygon
-                  key={t.id}
-                  points={t.pts}
-                  className={
-                    t.reflected
-                      ? 'fill-ink stroke-bg'
-                      : 'fill-transparent stroke-ink/55'
-                  }
-                  strokeWidth={level === 2 ? 0.14 : level === 1 ? 0.09 : 0.05}
+      <AnimatePresence mode="wait" initial={false}>
+        {tab === 'tiling' ? (
+          <motion.div
+            key="tiling"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={PANEL_TRANSITION}
+            className="mt-4"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`level-${level}`}
+                initial={{ opacity: 0, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.99 }}
+                transition={PANEL_TRANSITION}
+                className="flex justify-center"
+              >
+                <svg
+                  viewBox={patch.viewBox}
+                  className="h-[290px] w-full max-w-[540px]"
+                  role="img"
+                  aria-label={`Hat 非周期单瓷砖第 ${level} 级替换铺砖，共 ${patch.total} 块`}
+                >
+                  {patch.tiles.map((t) => (
+                    <polygon
+                      key={t.id}
+                      points={t.pts}
+                      className={
+                        t.reflected
+                          ? 'fill-ink stroke-bg'
+                          : 'fill-transparent stroke-ink/55'
+                      }
+                      strokeWidth={
+                        level === 2 ? 0.14 : level === 1 ? 0.09 : 0.05
+                      }
+                      strokeLinejoin="round"
+                    />
+                  ))}
+                  <motion.g
+                    initial={false}
+                    animate={{ opacity: showMeta ? 1 : 0 }}
+                    transition={PANEL_TRANSITION}
+                  >
+                    {patch.metaOutlines.map((m) => (
+                      <polygon
+                        key={m.id}
+                        points={m.pts}
+                        fill="none"
+                        className="stroke-ink"
+                        strokeWidth={
+                          level === 2 ? 0.34 : level === 1 ? 0.2 : 0.11
+                        }
+                        strokeDasharray={
+                          level === 2
+                            ? '1.1 0.8'
+                            : level === 1
+                              ? '0.6 0.45'
+                              : '0.35 0.25'
+                        }
+                      />
+                    ))}
+                  </motion.g>
+                </svg>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
+              <div>
+                一共{' '}
+                <span className="text-ink">
+                  {patch.total} = {patch.fibRoot}²
+                </span>{' '}
+                块（正面 {patch.unref} / 实心翻面 {patch.ref}）
+              </div>
+              <div>
+                实测正反比 <span className="text-ink">{ratio.toFixed(4)}</span>{' '}
+                · 理论极限 φ⁴ ≈ {PHI4.toFixed(4)}（差 {err.toFixed(4)}）
+              </div>
+            </div>
+
+            <figcaption className="mt-2 text-[0.8rem] leading-[1.6] text-muted">
+              纯黑实心的那几块，是全图里唯一被翻过面的反手砖——它们从不挨在一起，总是孤零零陷在每块六边形分组正中央，被三块正面砖围住。每放大一层，总砖数刚好踩在平方数
+              2²、5²、13² 上，而且下一层的翻面砖数正好等于上一层的正面砖数（1 →
+              3 → 22）。几何拼接规则据 Craig S. Kaplan 开源 hatviz 移植。
+            </figcaption>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="family"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={PANEL_TRANSITION}
+            className="mt-4"
+          >
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.74rem]">
+              {FAMILY_PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setTParam(p.t);
+                    if (p.id !== 'spectre') setCurved(false);
+                  }}
+                  className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
+                    activePreset?.id === p.id
+                      ? 'font-semibold text-ink'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {p.label}
+                  {activePreset?.id === p.id ? (
+                    <motion.span
+                      layoutId="monotile-preset-underline"
+                      transition={TAB_SPRING}
+                      className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
+                    />
+                  ) : null}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3 flex items-center gap-3 font-mono text-[0.75rem] text-muted">
+              <span>a=0</span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.005}
+                value={tParam}
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  setTParam(next);
+                  if (Math.abs(next - 0.5) >= 0.03) setCurved(false);
+                }}
+                aria-label="调节 Tile(a, b) 的边长比例"
+                className="h-1 flex-1 cursor-pointer accent-ink"
+              />
+              <span>b=0</span>
+            </div>
+
+            <div className="mt-2 flex justify-center">
+              <svg
+                viewBox="0 0 420 250"
+                className="h-[235px] w-full max-w-[420px]"
+                role="img"
+                aria-label="Tile(a, b) 连续单瓷砖家族形态预览"
+              >
+                <path
+                  d={shape.d}
+                  className="fill-ink/[0.04] stroke-ink"
+                  strokeWidth={1.6}
                   strokeLinejoin="round"
                 />
-              ))}
-              {showMeta &&
-                patch.metaOutlines.map((m) => (
-                  <polygon
-                    key={m.id}
-                    points={m.pts}
-                    fill="none"
-                    className="stroke-ink"
-                    strokeWidth={level === 2 ? 0.34 : level === 1 ? 0.2 : 0.11}
-                    strokeDasharray={
-                      level === 2
-                        ? '1.1 0.8'
-                        : level === 1
-                          ? '0.6 0.45'
-                          : '0.35 0.25'
-                    }
-                  />
-                ))}
-            </svg>
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
-            <div>
-              一共{' '}
-              <span className="text-ink">
-                {patch.total} = {patch.fibRoot}²
-              </span>{' '}
-              块（正面 {patch.unref} / 实心翻面 {patch.ref}）
+                {!curved &&
+                  shape.verts.map((v) => (
+                    <circle
+                      key={v.id}
+                      cx={v.x}
+                      cy={v.y}
+                      r={2.1}
+                      className="fill-ink"
+                    />
+                  ))}
+              </svg>
             </div>
-            <div>
-              实测正反比 <span className="text-ink">{ratio.toFixed(4)}</span> ·
-              理论极限 φ⁴ ≈ {PHI4.toFixed(4)}（差 {err.toFixed(4)}）
+
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
+              <div>
+                边长 a = <span className="text-ink">{aVal.toFixed(3)}</span> · b
+                = <span className="text-ink">{bVal.toFixed(3)}</span> · 面积 ={' '}
+                <span className="text-ink">{areaVal.toFixed(3)}</span>
+              </div>
+              <div className="text-ink">
+                {activePreset
+                  ? activePreset.status
+                  : '一般非周期成员 · 需要翻面（正反比 φ⁴）'}
+              </div>
             </div>
-          </div>
 
-          <figcaption className="mt-2 text-[0.8rem] leading-[1.6] text-muted">
-            纯黑实心的那几块，是全图里唯一被翻过面的反手砖——它们从不挨在一起，总是孤零零陷在每块六边形分组正中央，被三块正面砖围住。每放大一层，总砖数刚好踩在平方数
-            2²、5²、13² 上，而且下一层的翻面砖数正好等于上一层的正面砖数（1 → 3
-            → 22）。几何拼接规则据 Craig S. Kaplan 开源 hatviz 移植。
-          </figcaption>
-        </div>
-      ) : (
-        <div className="mt-4">
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.74rem]">
-            {FAMILY_PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  setTParam(p.t);
-                  if (p.id !== 'spectre') setCurved(false);
-                }}
-                className={`cursor-pointer border-0 bg-transparent p-0 transition-colors ${
-                  activePreset?.id === p.id
-                    ? 'font-semibold text-ink underline underline-offset-4'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-3 flex items-center gap-3 font-mono text-[0.75rem] text-muted">
-            <span>a=0</span>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.005}
-              value={tParam}
-              onChange={(e) => {
-                const next = Number(e.target.value);
-                setTParam(next);
-                if (Math.abs(next - 0.5) >= 0.03) setCurved(false);
-              }}
-              aria-label="调节 Tile(a, b) 的边长比例"
-              className="h-1 flex-1 cursor-pointer accent-ink"
-            />
-            <span>b=0</span>
-          </div>
-
-          <div className="mt-2 flex justify-center">
-            <svg
-              viewBox="0 0 420 250"
-              className="h-[235px] w-full max-w-[420px]"
-              role="img"
-              aria-label="Tile(a, b) 连续单瓷砖家族形态预览"
-            >
-              <path
-                d={shape.d}
-                className="fill-ink/[0.04] stroke-ink"
-                strokeWidth={1.6}
-                strokeLinejoin="round"
-              />
-              {!curved &&
-                shape.verts.map((v) => (
-                  <circle
-                    key={v.id}
-                    cx={v.x}
-                    cy={v.y}
-                    r={2.1}
-                    className="fill-ink"
-                  />
-                ))}
-            </svg>
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
-            <div>
-              边长 a = <span className="text-ink">{aVal.toFixed(3)}</span> · b ={' '}
-              <span className="text-ink">{bVal.toFixed(3)}</span> · 面积 ={' '}
-              <span className="text-ink">{areaVal.toFixed(3)}</span>
-            </div>
-            <div className="text-ink">
+            <figcaption className="mt-2 text-[0.8rem] leading-[1.6] text-muted">
               {activePreset
-                ? activePreset.status
-                : '一般非周期成员 · 需要翻面（正反比 φ⁴）'}
-            </div>
-          </div>
-
-          <figcaption className="mt-2 text-[0.8rem] leading-[1.6] text-muted">
-            {activePreset
-              ? activePreset.note
-              : '除了最左、最右两个退化端点和正中间的等边点之外，滑块上随便停在哪里，得到的都是一块永远不会平移重复的单瓷砖。'}
-          </figcaption>
-        </div>
-      )}
+                ? activePreset.note
+                : '除了最左、最右两个退化端点和正中间的等边点之外，滑块上随便停在哪里，得到的都是一块永远不会平移重复的单瓷砖。'}
+            </figcaption>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </figure>
   );
 };

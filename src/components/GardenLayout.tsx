@@ -1,32 +1,16 @@
-import { Link } from '@tanstack/react-router';
-import { type ReactNode, useEffect, useState } from 'react';
+import { Link, useRouterState } from '@tanstack/react-router';
+import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
+import { PAGE_TRANSITION } from '@/lib/motion';
 
 interface GardenLayoutProps {
   children: ReactNode;
 }
 
-const getInitialTheme = (): 'light' | 'dark' => {
-  if (typeof document === 'undefined') {
-    return 'light';
-  }
-  return document.documentElement.getAttribute('data-theme') === 'dark'
-    ? 'dark'
-    : 'light';
-};
-
 export const GardenLayout = ({ children }: GardenLayoutProps) => {
-  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('garden-theme', theme);
-    } catch {}
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
 
   return (
     <div className="mx-auto max-w-[650px] px-5 pb-24 pt-10 sm:px-6 sm:pt-14">
@@ -38,40 +22,24 @@ export const GardenLayout = ({ children }: GardenLayoutProps) => {
           Madoka
         </Link>
 
-        <nav aria-label="主导航" className="flex items-center gap-5 text-muted">
-          <Link
-            to="/"
-            hash="writing"
-            className="transition-colors hover:text-ink"
-          >
-            文字
-          </Link>
-          <Link
-            to="/"
-            hash="projects"
-            className="transition-colors hover:text-ink"
-          >
-            项目
-          </Link>
-          <a
-            href="https://github.com/majmadoka"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-ink"
-          >
-            GitHub
-          </a>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="cursor-pointer border-0 bg-transparent p-0 text-sm text-faint transition-colors hover:text-ink"
-          >
-            {theme === 'dark' ? '浅色' : '深色'}
-          </button>
-        </nav>
+        <a
+          href="https://github.com/majmadoka"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted transition-colors hover:text-ink"
+        >
+          GitHub
+        </a>
       </header>
 
-      <main>{children}</main>
+      <motion.main
+        key={pathname}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={PAGE_TRANSITION}
+      >
+        {children}
+      </motion.main>
 
       <footer className="mt-20 flex items-center justify-between gap-4 border-t border-line pt-6 text-xs text-faint">
         <span>Madoka · 2026</span>

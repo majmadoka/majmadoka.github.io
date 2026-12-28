@@ -1,8 +1,10 @@
 import { notes, stories } from 'virtual:garden-content';
 import { createFileRoute, Link, Navigate } from '@tanstack/react-router';
+import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { ArticleBody } from '@/components/ArticleBody';
 import { GardenLayout } from '@/components/GardenLayout';
+import { PANEL_TRANSITION } from '@/lib/motion';
 
 const StoryPage = () => {
   const { slug } = Route.useParams();
@@ -74,7 +76,14 @@ const StoryPage = () => {
           </div>
         </header>
 
-        <ArticleBody blocks={story.blocks} kind="story" serif={serif} />
+        <motion.div
+          key={serif ? 'serif' : 'sans'}
+          initial={{ opacity: 0.55 }}
+          animate={{ opacity: 1 }}
+          transition={PANEL_TRANSITION}
+        >
+          <ArticleBody blocks={story.blocks} kind="story" serif={serif} />
+        </motion.div>
 
         <nav
           aria-label="文章导航"

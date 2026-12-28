@@ -4,6 +4,7 @@ import {
   Link,
   Outlet,
 } from '@tanstack/react-router';
+import { MotionConfig } from 'motion/react';
 import { GardenLayout } from '@/components/GardenLayout';
 
 const RootNotFound = () => (
@@ -43,7 +44,11 @@ const RootError = ({ error }: ErrorComponentProps) => (
 );
 
 export const Route = createRootRoute({
-  component: () => <Outlet />,
+  component: () => (
+    <MotionConfig reducedMotion="user">
+      <Outlet />
+    </MotionConfig>
+  ),
   notFoundComponent: RootNotFound,
   errorComponent: RootError,
 });
