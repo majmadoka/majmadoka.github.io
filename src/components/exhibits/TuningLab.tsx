@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PANEL_TRANSITION, TAB_SPRING } from '@/lib/motion';
+import { TabBar, TabPanel } from '@/components/ui/Tabs';
 
 interface TuningPreset {
   id: string;
@@ -215,90 +215,59 @@ export const TuningLab = () => {
 
   return (
     <figure className="my-9 border-y border-line py-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-2.5">
-        <div
-          className="flex flex-wrap gap-x-4 gap-y-2"
-          role="tablist"
-          aria-label="律制试听切换"
-        >
-          {PRESETS.map((p) => {
-            const isSelected = p.id === active.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => playPreset(p)}
-                className={`relative -mb-[11px] cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
-                  isSelected
-                    ? 'font-medium text-ink'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                {p.label}
-                {isSelected ? (
-                  <motion.span
-                    layoutId="tuning-tab-underline"
-                    transition={TAB_SPRING}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-ink"
-                  />
-                ) : null}
-              </button>
-            );
-          })}
+      <TabBar
+        items={PRESETS.map((p) => ({ id: p.id, label: p.label }))}
+        value={active.id}
+        onChange={(id) => {
+          const preset = PRESETS.find((p) => p.id === id);
+          if (preset) playPreset(preset);
+        }}
+        ariaLabel="律制试听切换"
+        tone="ink"
+        extra={
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={() => (playingId ? stopSound() : playPreset(active))}
+            className="inline-flex cursor-pointer items-center gap-1.5 border border-line bg-transparent px-2.5 py-1 font-mono text-xs text-ink transition-colors hover:border-ink"
+          >
+            {playingId ? (
+              <motion.span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
+                animate={{ opacity: [1, 0.3, 1] }}
+                transition={{ duration: 0.9, repeat: Number.POSITIVE_INFINITY }}
+              />
+            ) : null}
+            <span>{playingId ? '停止发声' : '试听 2.8s'}</span>
+          </motion.button>
+        }
+      />
+
+      <TabPanel panelKey={active.id}>
+        <div className="mb-4 grid grid-cols-1 gap-2 font-mono text-xs sm:grid-cols-3">
+          <div>
+            <span className="text-muted">五度偏差 </span>
+            <span className="text-ink">
+              {formatCents(active.fifthErrCents)}
+            </span>
+          </div>
+          <div>
+            <span className="text-muted">大三度偏差 </span>
+            <span className="text-ink">
+              {formatCents(active.thirdErrCents)}
+            </span>
+          </div>
+          <div>
+            <span className="text-muted">声音晃动 </span>
+            <span className="text-ink">{active.beatNote}</span>
+          </div>
         </div>
 
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.97 }}
-          onClick={() => (playingId ? stopSound() : playPreset(active))}
-          className="inline-flex cursor-pointer items-center gap-1.5 border border-line bg-transparent px-2.5 py-1 font-mono text-xs text-ink transition-colors hover:border-ink"
-        >
-          {playingId ? (
-            <motion.span
-              aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-              animate={{ opacity: [1, 0.3, 1] }}
-              transition={{ duration: 0.9, repeat: Number.POSITIVE_INFINITY }}
-            />
-          ) : null}
-          <span>{playingId ? '停止发声' : '试听 2.8s'}</span>
-        </motion.button>
-      </div>
-
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={active.id}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -3 }}
-          transition={PANEL_TRANSITION}
-        >
-          <div className="mb-4 grid grid-cols-1 gap-2 font-mono text-xs sm:grid-cols-3">
-            <div>
-              <span className="text-muted">五度偏差 </span>
-              <span className="text-ink">
-                {formatCents(active.fifthErrCents)}
-              </span>
-            </div>
-            <div>
-              <span className="text-muted">大三度偏差 </span>
-              <span className="text-ink">
-                {formatCents(active.thirdErrCents)}
-              </span>
-            </div>
-            <div>
-              <span className="text-muted">声音晃动 </span>
-              <span className="text-ink">{active.beatNote}</span>
-            </div>
-          </div>
-
-          <p className="mb-5 text-sm leading-relaxed text-muted">
-            {active.caption}
-          </p>
-        </motion.div>
-      </AnimatePresence>
+        <p className="mb-5 text-sm leading-relaxed text-muted">
+          {active.caption}
+        </p>
+      </TabPanel>
 
       <div className="border-t border-line pt-4">
         <div className="mb-2 flex items-baseline justify-between font-mono text-[11px] text-muted">

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
-import { PANEL_TRANSITION, TAB_SPRING } from '@/lib/motion';
+import { TabBar, TabPanel } from '@/components/ui/Tabs';
+import { PANEL_TRANSITION } from '@/lib/motion';
 
 type Pt = readonly [number, number];
 type Mat = readonly [number, number, number, number, number, number];
@@ -598,107 +599,56 @@ export const MonotileLab = () => {
 
   return (
     <figure className="my-8 border-y border-line py-5 not-prose">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-4 text-[0.84rem]">
-          <button
-            type="button"
-            onClick={() => setTab('tiling')}
-            className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
-              tab === 'tiling'
-                ? 'font-medium text-ink'
-                : 'text-muted hover:text-ink'
-            }`}
-          >
-            拼出 Hat 铺砖
-            {tab === 'tiling' ? (
-              <motion.span
-                layoutId="monotile-tab-underline"
-                transition={TAB_SPRING}
-                className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
+      <TabBar
+        items={[
+          { id: 'tiling', label: '拼出 Hat 铺砖' },
+          { id: 'family', label: '把瓷砖慢慢变形' },
+        ]}
+        value={tab}
+        onChange={setTab}
+        ariaLabel="单瓷砖实验切换"
+        tone="ink"
+        extra={
+          tab === 'tiling' ? (
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[0.76rem]">
+              <TabBar
+                variant="compact"
+                items={([0, 1, 2] as const).map((lv) => ({
+                  id: String(lv),
+                  label: `第 ${lv} 层 (${lv === 0 ? '4' : lv === 1 ? '25' : '169'} 块)`,
+                }))}
+                value={String(level)}
+                onChange={(id) => setLevel(Number(id) as 0 | 1 | 2)}
+                ariaLabel="Hat 铺砖层级"
               />
-            ) : null}
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('family')}
-            className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
-              tab === 'family'
-                ? 'font-medium text-ink'
-                : 'text-muted hover:text-ink'
-            }`}
-          >
-            把瓷砖慢慢变形
-            {tab === 'family' ? (
-              <motion.span
-                layoutId="monotile-tab-underline"
-                transition={TAB_SPRING}
-                className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
-              />
-            ) : null}
-          </button>
-        </div>
-
-        {tab === 'tiling' ? (
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[0.76rem]">
-            {([0, 1, 2] as const).map((lv) => (
+              <span className="text-line">|</span>
               <button
-                key={lv}
                 type="button"
-                onClick={() => setLevel(lv)}
-                className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
-                  level === lv
-                    ? 'font-semibold text-ink'
-                    : 'text-muted hover:text-ink'
-                }`}
+                onClick={() => setShowMeta((v) => !v)}
+                className="cursor-pointer border-0 bg-transparent px-0 pb-1 text-muted transition-colors hover:text-ink"
               >
-                第 {lv} 层 ({lv === 0 ? '4' : lv === 1 ? '25' : '169'} 块)
-                {level === lv ? (
-                  <motion.span
-                    layoutId="monotile-level-underline"
-                    transition={TAB_SPRING}
-                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
-                  />
-                ) : null}
+                {showMeta ? '隐藏分组框' : '显示分组框'}
               </button>
-            ))}
-            <span className="text-line">|</span>
+            </div>
+          ) : isNearEquilateral ? (
             <button
               type="button"
-              onClick={() => setShowMeta((v) => !v)}
-              className="cursor-pointer border-0 bg-transparent px-0 pb-1 text-muted transition-colors hover:text-ink"
+              onClick={() => setCurved((v) => !v)}
+              className={`cursor-pointer border-0 bg-transparent px-0 pb-1 font-mono text-[0.76rem] transition-colors ${
+                curved
+                  ? 'font-semibold text-ink underline underline-offset-4'
+                  : 'text-muted hover:text-ink'
+              }`}
             >
-              {showMeta ? '隐藏分组框' : '显示分组框'}
+              {curved ? '切回直边' : '弯成 Spectre'}
             </button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-3 font-mono text-[0.76rem]">
-            {isNearEquilateral && (
-              <button
-                type="button"
-                onClick={() => setCurved((v) => !v)}
-                className={`cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
-                  curved
-                    ? 'font-semibold text-ink underline underline-offset-4'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                {curved ? '切回直边' : '弯成 Spectre'}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+          ) : null
+        }
+      />
 
-      <AnimatePresence mode="wait" initial={false}>
+      <TabPanel panelKey={tab}>
         {tab === 'tiling' ? (
-          <motion.div
-            key="tiling"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
-            transition={PANEL_TRANSITION}
-            className="mt-4"
-          >
+          <div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`level-${level}`}
@@ -776,42 +726,21 @@ export const MonotileLab = () => {
               2²、5²、13² 上，而且下一层的翻面砖数正好等于上一层的正面砖数（1 →
               3 → 22）。几何拼接规则据 Craig S. Kaplan 开源 hatviz 移植。
             </figcaption>
-          </motion.div>
+          </div>
         ) : (
-          <motion.div
-            key="family"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
-            transition={PANEL_TRANSITION}
-            className="mt-4"
-          >
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.74rem]">
-              {FAMILY_PRESETS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setTParam(p.t);
-                    if (p.id !== 'spectre') setCurved(false);
-                  }}
-                  className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
-                    activePreset?.id === p.id
-                      ? 'font-semibold text-ink'
-                      : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  {p.label}
-                  {activePreset?.id === p.id ? (
-                    <motion.span
-                      layoutId="monotile-preset-underline"
-                      transition={TAB_SPRING}
-                      className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
-                    />
-                  ) : null}
-                </button>
-              ))}
-            </div>
+          <div>
+            <TabBar
+              variant="compact"
+              items={FAMILY_PRESETS.map((p) => ({ id: p.id, label: p.label }))}
+              value={activePreset?.id ?? ''}
+              onChange={(id) => {
+                const preset = FAMILY_PRESETS.find((p) => p.id === id);
+                if (!preset) return;
+                setTParam(preset.t);
+                if (preset.id !== 'spectre') setCurved(false);
+              }}
+              ariaLabel="连续单瓷砖家族预设"
+            />
 
             <div className="mt-3 flex items-center gap-3 font-mono text-[0.75rem] text-muted">
               <span>a=0</span>
@@ -876,9 +805,9 @@ export const MonotileLab = () => {
                 ? activePreset.note
                 : '除了最左、最右两个退化端点和正中间的等边点之外，滑块上随便停在哪里，得到的都是一块永远不会平移重复的单瓷砖。'}
             </figcaption>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      </TabPanel>
     </figure>
   );
 };

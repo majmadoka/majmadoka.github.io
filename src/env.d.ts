@@ -1,11 +1,17 @@
 declare const __GIT_HASH__: string;
 
 declare module 'virtual:garden-content' {
+  export interface ContentTabItem {
+    label: string;
+    html: string;
+  }
+
   export interface ContentBlock {
     key: string;
-    kind: 'html' | 'exhibit';
+    kind: 'html' | 'exhibit' | 'tabs';
     html?: string;
     id?: string;
+    items?: ContentTabItem[];
   }
 
   export interface GardenEntry {

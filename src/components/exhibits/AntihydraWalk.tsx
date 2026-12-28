@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
-import { EASE_EDITORIAL, TAB_SPRING } from '@/lib/motion';
+import { TabBar } from '@/components/ui/Tabs';
+import { EASE_EDITORIAL } from '@/lib/motion';
 
 interface StepPoint {
   k: number;
@@ -108,80 +109,30 @@ export const AntihydraWalk = () => {
 
   return (
     <figure className="my-9 border-y border-line py-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-2.5">
-        <div
-          className="flex flex-wrap gap-x-5 gap-y-2"
-          role="tablist"
-          aria-label="Antihydra 起点切换"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'antihydra'}
-            onClick={() => setMode('antihydra')}
-            className={`relative -mb-[11px] cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
-              mode === 'antihydra'
-                ? 'font-medium text-ink'
-                : 'text-faint hover:text-ink'
-            }`}
-          >
-            真实起点（从 8 开始，至今未停）
-            {mode === 'antihydra' ? (
-              <motion.span
-                layoutId="antihydra-mode-underline"
-                transition={TAB_SPRING}
-                className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
-              />
-            ) : null}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'halting10'}
-            onClick={() => setMode('halting10')}
-            className={`relative -mb-[11px] cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
-              mode === 'halting10'
-                ? 'font-medium text-ink'
-                : 'text-faint hover:text-ink'
-            }`}
-          >
-            对照组（从 10 开始，第 7 轮停机）
-            {mode === 'halting10' ? (
-              <motion.span
-                layoutId="antihydra-mode-underline"
-                transition={TAB_SPRING}
-                className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
-              />
-            ) : null}
-          </button>
-        </div>
-
-        {mode === 'antihydra' && (
-          <div className="flex items-center gap-3 text-xs text-faint">
-            {[15, 30, 80, 200].map((step) => (
-              <button
-                key={step}
-                type="button"
-                onClick={() => setHorizon(step)}
-                className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 font-mono text-xs transition-colors ${
-                  horizon === step
-                    ? 'font-semibold text-ink'
-                    : 'text-faint hover:text-ink'
-                }`}
-              >
-                {step} 轮
-                {horizon === step ? (
-                  <motion.span
-                    layoutId="antihydra-horizon-underline"
-                    transition={TAB_SPRING}
-                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink"
-                  />
-                ) : null}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      <TabBar
+        items={[
+          { id: 'antihydra', label: '真实起点（从 8 开始，至今未停）' },
+          { id: 'halting10', label: '对照组（从 10 开始，第 7 轮停机）' },
+        ]}
+        value={mode}
+        onChange={setMode}
+        ariaLabel="Antihydra 起点切换"
+        tone="accent"
+        extra={
+          mode === 'antihydra' ? (
+            <TabBar
+              variant="compact"
+              items={[15, 30, 80, 200].map((step) => ({
+                id: String(step),
+                label: `${step} 轮`,
+              }))}
+              value={String(horizon)}
+              onChange={(id) => setHorizon(Number(id))}
+              ariaLabel="Antihydra 观察步数"
+            />
+          ) : null
+        }
+      />
 
       <div className="w-full overflow-x-auto">
         <svg
