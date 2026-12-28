@@ -634,9 +634,9 @@ export const MonotileLab = () => {
             <button
               type="button"
               onClick={() => setCurved((v) => !v)}
-              className={`cursor-pointer border-0 bg-transparent px-0 pb-1 font-mono text-[0.76rem] transition-colors ${
+              className={`cursor-pointer border-0 bg-transparent px-0 pb-1 font-mono text-[0.76rem] font-medium transition-colors ${
                 curved
-                  ? 'font-semibold text-ink underline underline-offset-4'
+                  ? 'text-ink underline underline-offset-4'
                   : 'text-muted hover:text-ink'
               }`}
             >

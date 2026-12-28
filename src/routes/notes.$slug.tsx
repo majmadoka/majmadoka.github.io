@@ -45,7 +45,7 @@ const NotePage = () => {
     noteIndex < notes.length - 1 ? notes[noteIndex + 1] : undefined;
 
   return (
-    <GardenLayout>
+    <GardenLayout title={note.title}>
       <article>
         <header className="mb-10">
           <h1 className="m-0 text-2xl font-semibold leading-snug tracking-tight text-ink">

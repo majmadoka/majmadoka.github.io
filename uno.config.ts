@@ -9,7 +9,9 @@ import {
 export default defineConfig({
   presets: [
     presetWind3({
-      dark: 'media',
+      dark: {
+        dark: '[data-theme="dark"]',
+      },
     }),
     presetAttributify(),
   ],

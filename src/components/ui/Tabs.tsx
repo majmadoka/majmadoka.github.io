@@ -69,10 +69,8 @@ export const TabBar = <T extends string>({
               role="tab"
               aria-selected={selected}
               onClick={() => onChange(item.id)}
-              className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 transition-colors ${
-                selected
-                  ? 'font-semibold text-ink'
-                  : 'text-faint hover:text-ink'
+              className={`relative cursor-pointer border-0 bg-transparent px-0 pb-1 font-medium transition-colors ${
+                selected ? 'text-ink' : 'text-faint hover:text-ink'
               }`}
             >
               {item.label}
@@ -106,8 +104,8 @@ export const TabBar = <T extends string>({
             role="tab"
             aria-selected={selected}
             onClick={() => onChange(item.id)}
-            className={`relative -mb-px cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs transition-colors ${
-              selected ? 'font-medium text-ink' : 'text-faint hover:text-ink'
+            className={`relative -mb-px cursor-pointer border-0 bg-transparent px-0 pb-2 text-xs font-medium transition-colors ${
+              selected ? 'text-ink' : 'text-faint hover:text-ink'
             }`}
           >
             {item.label}

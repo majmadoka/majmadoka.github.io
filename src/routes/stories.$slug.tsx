@@ -49,7 +49,7 @@ const StoryPage = () => {
   const firstNote = notes[0];
 
   return (
-    <GardenLayout>
+    <GardenLayout title={story.title}>
       <article>
         <header className="mb-10">
           <h1 className="m-0 text-2xl font-semibold tracking-tight text-ink">
