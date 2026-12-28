@@ -2,7 +2,6 @@ import { notes, stories } from 'virtual:garden-content';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
-import { GardenLayout } from '@/components/GardenLayout';
 import { OPEN_WORKS } from '@/data/works';
 import { EASE_EDITORIAL } from '@/lib/motion';
 
@@ -18,7 +17,7 @@ const HomePage = () => {
   }, []);
 
   return (
-    <GardenLayout>
+    <>
       <section className="mb-14">
         <h1 className="m-0 flex items-baseline gap-2.5 text-xl font-semibold tracking-tight text-ink">
           <span>鹿目圆</span>
@@ -115,7 +114,7 @@ const HomePage = () => {
           ))}
         </ul>
       </motion.section>
-    </GardenLayout>
+    </>
   );
 };
 

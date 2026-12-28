@@ -46,7 +46,9 @@ const RootError = ({ error }: ErrorComponentProps) => (
 export const Route = createRootRoute({
   component: () => (
     <MotionConfig reducedMotion="user">
-      <Outlet />
+      <GardenLayout>
+        <Outlet />
+      </GardenLayout>
     </MotionConfig>
   ),
   notFoundComponent: RootNotFound,
