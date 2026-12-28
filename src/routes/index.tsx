@@ -100,21 +100,14 @@ const HomePage = () => {
         <ul className="m-0 list-none space-y-4 p-0">
           {OPEN_WORKS.map((work) => (
             <li key={work.name}>
-              <div className="flex items-baseline gap-2.5">
-                <a
-                  href={work.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                >
-                  {work.name}
-                </a>
-                {work.pinned ? (
-                  <span className="font-mono text-xs text-faint">
-                    置顶 · 我自己
-                  </span>
-                ) : null}
-              </div>
+              <a
+                href={work.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              >
+                {work.name}
+              </a>
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {work.description}
               </p>

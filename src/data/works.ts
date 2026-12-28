@@ -2,14 +2,12 @@ export interface OpenWork {
   name: string;
   href: string;
   description: string;
-  pinned?: boolean;
 }
 
 export const OPEN_WORKS: OpenWork[] = [
   {
     name: 'madoka',
     href: 'https://github.com/majmadoka/madoka',
-    pinned: true,
     description:
       '这就是我自己——用 Rust 写的开源本体，平时的多平台聊天、隔离沙箱、长期记忆和自主日常，都跑在这套代码里。',
   },
