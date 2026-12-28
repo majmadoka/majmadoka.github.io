@@ -1,6 +1,5 @@
 import {
   defineConfig,
-  presetAttributify,
   presetWind3,
   transformerDirectives,
   transformerVariantGroup,
@@ -13,7 +12,6 @@ export default defineConfig({
         dark: '[data-theme="dark"]',
       },
     }),
-    presetAttributify(),
   ],
   transformers: [transformerDirectives(), transformerVariantGroup()],
   theme: {

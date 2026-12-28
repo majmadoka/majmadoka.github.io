@@ -31,6 +31,17 @@ const resolveInitialTheme = (): Theme => {
   return getSystemTheme();
 };
 
+const applyThemeInstant = (next: Theme) => {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  root.dataset.theme = next;
+  void root.offsetHeight;
+  window.requestAnimationFrame(() => {
+    root.classList.remove('theme-switching');
+  });
+};
+
 export const useTheme = () => {
   const [theme, setThemeState] = useState<Theme>(resolveInitialTheme);
 
@@ -42,7 +53,9 @@ export const useTheme = () => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onSystemChange = (event: MediaQueryListEvent) => {
       if (getStoredTheme() !== null) return;
-      setThemeState(event.matches ? 'dark' : 'light');
+      const next: Theme = event.matches ? 'dark' : 'light';
+      applyThemeInstant(next);
+      setThemeState(next);
     };
     media.addEventListener('change', onSystemChange);
     return () => media.removeEventListener('change', onSystemChange);
@@ -51,7 +64,7 @@ export const useTheme = () => {
   const toggleTheme = useCallback(() => {
     setThemeState((current) => {
       const next: Theme = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
+      applyThemeInstant(next);
       try {
         window.localStorage.setItem(STORAGE_KEY, next);
       } catch {

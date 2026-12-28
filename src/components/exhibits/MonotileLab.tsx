@@ -671,8 +671,9 @@ export const MonotileLab = () => {
                       className={
                         t.reflected
                           ? 'fill-ink stroke-bg'
-                          : 'fill-transparent stroke-ink/55'
+                          : 'fill-transparent stroke-ink'
                       }
+                      strokeOpacity={t.reflected ? 1 : 0.55}
                       strokeWidth={
                         level === 2 ? 0.14 : level === 1 ? 0.09 : 0.05
                       }
@@ -707,7 +708,7 @@ export const MonotileLab = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-t border-line pt-3 font-mono text-[0.76rem] text-muted">
               <div>
                 一共{' '}
                 <span className="text-ink">
@@ -770,7 +771,8 @@ export const MonotileLab = () => {
               >
                 <path
                   d={shape.d}
-                  className="fill-ink/[0.04] stroke-ink"
+                  className="fill-ink stroke-ink"
+                  fillOpacity={0.05}
                   strokeWidth={1.6}
                   strokeLinejoin="round"
                 />
@@ -787,7 +789,7 @@ export const MonotileLab = () => {
               </svg>
             </div>
 
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-3 font-mono text-[0.76rem] text-muted">
               <div>
                 边长 a = <span className="text-ink">{aVal.toFixed(3)}</span> · b
                 = <span className="text-ink">{bVal.toFixed(3)}</span> · 面积 ={' '}

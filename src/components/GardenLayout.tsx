@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { EASE_EDITORIAL, PAGE_TRANSITION } from '@/lib/motion';
@@ -37,28 +37,19 @@ export const GardenLayout = ({ children, title }: GardenLayoutProps) => {
 
   return (
     <div className="mx-auto max-w-[650px] px-5 pb-24 pt-7 sm:px-6 sm:pt-11">
-      <header className="sticky top-3 z-40 mb-12 flex h-11 items-center justify-center">
+      <header className="sticky top-3 z-40 mb-12">
         <div
-          style={
-            scrolled
-              ? {
-                  backgroundColor: 'var(--c-bg-glass)',
-                  boxShadow: 'var(--c-pill-shadow)',
-                }
-              : undefined
-          }
-          className={`flex h-11 w-full items-center justify-between gap-3 transition-[max-width,padding,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled
-              ? `${isHome ? 'max-w-[360px]' : 'max-w-[520px]'} rounded-full border border-line pl-4 pr-2 backdrop-blur-md`
-              : 'max-w-[650px] rounded-full border border-transparent px-0'
+          data-scrolled={scrolled ? 'true' : 'false'}
+          className={`garden-pill grid h-12 grid-cols-[5.25rem_minmax(0,1fr)_5.25rem] items-center gap-3 rounded-full ${
+            scrolled ? '-mx-3 px-3 sm:-mx-6 sm:px-6' : 'mx-0 px-0'
           }`}
         >
           <Link
             to="/"
             onClick={handleBrandClick}
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+            className="inline-flex justify-self-start items-center gap-1.5 text-sm font-semibold tracking-tight text-ink transition-colors hover:text-accent"
           >
-            {!isHome && scrolled ? (
+            {!isHome ? (
               <span aria-hidden="true" className="text-faint">
                 ←
               </span>
@@ -66,22 +57,26 @@ export const GardenLayout = ({ children, title }: GardenLayoutProps) => {
             <span>Madoka</span>
           </Link>
 
-          <AnimatePresence>
-            {!isHome && scrolled && title ? (
+          <div className="min-w-0 text-center">
+            {!isHome && title ? (
               <motion.span
-                key={title}
-                initial={{ opacity: 0, y: 3 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -3 }}
+                initial={false}
+                animate={{
+                  opacity: scrolled ? 1 : 0,
+                  y: scrolled ? 0 : 4,
+                }}
                 transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
-                className="min-w-0 truncate text-xs text-faint"
+                aria-hidden={!scrolled}
+                className="pointer-events-none block truncate text-xs text-muted"
               >
                 {title}
               </motion.span>
             ) : null}
-          </AnimatePresence>
+          </div>
 
-          <ThemeToggle />
+          <div className="justify-self-end">
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
