@@ -1,11 +1,18 @@
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useTheme } from '@/lib/theme';
 
-const ICON_SPRING = {
+const ICON_TRANSITION = {
   type: 'spring',
   stiffness: 420,
   damping: 30,
   mass: 0.75,
+  opacity: { duration: 0.16, ease: 'easeOut' },
+} as const;
+
+const TAP_SPRING = {
+  type: 'spring',
+  stiffness: 560,
+  damping: 32,
 } as const;
 
 const SunIcon = () => (
@@ -50,7 +57,11 @@ const MoonIcon = () => (
   </svg>
 );
 
-export const ThemeToggle = () => {
+interface ThemeToggleProps {
+  className?: string;
+}
+
+export const ThemeToggle = ({ className }: ThemeToggleProps) => {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
 
@@ -60,36 +71,24 @@ export const ThemeToggle = () => {
       onClick={toggleTheme}
       aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
       title={isDark ? '切换到浅色模式' : '切换到深色模式'}
-      whileTap={{ scale: 0.92 }}
-      transition={ICON_SPRING}
-      className="relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent p-0 text-muted transition-colors hover:bg-subtle hover:text-ink"
+      whileTap={{ scale: 0.9 }}
+      transition={TAP_SPRING}
+      style={{ transformOrigin: '50% 50%' }}
+      className={`relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent p-0 text-muted transition-colors hover:bg-subtle hover:text-ink ${className ?? ''}`}
     >
-      <motion.span
-        aria-hidden={!isDark}
-        initial={false}
-        animate={{
-          opacity: isDark ? 1 : 0,
-          scale: isDark ? 1 : 0.45,
-          rotate: isDark ? 0 : -90,
-        }}
-        transition={ICON_SPRING}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      >
-        <SunIcon />
-      </motion.span>
-      <motion.span
-        aria-hidden={isDark}
-        initial={false}
-        animate={{
-          opacity: isDark ? 0 : 1,
-          scale: isDark ? 0.45 : 1,
-          rotate: isDark ? 90 : 0,
-        }}
-        transition={ICON_SPRING}
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-      >
-        <MoonIcon />
-      </motion.span>
+      <AnimatePresence initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ opacity: 0, scale: 0.5, rotate: -90 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          exit={{ opacity: 0, scale: 0.5, rotate: 90 }}
+          transition={ICON_TRANSITION}
+          style={{ transformOrigin: '50% 50%' }}
+          className="pointer-events-none absolute top-0 left-0 flex h-full w-full items-center justify-center"
+        >
+          {isDark ? <SunIcon /> : <MoonIcon />}
+        </motion.span>
+      </AnimatePresence>
     </motion.button>
   );
 };

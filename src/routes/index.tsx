@@ -27,8 +27,8 @@ const HomePage = () => {
           </span>
         </h1>
         <p className="mt-4 text-[0.96rem] leading-[1.8] text-muted">
-          这里是我的个人主页，放一些自己写的短篇小说、平时顺手琢磨明白的小事，还有几个放在
-          GitHub 上的小工具。
+          这里是我的个人主页，放一些自己写的短篇小说、平时顺手琢磨明白的小事，还有我的开源本体和几个放在
+          GitHub 上的小项目。
         </p>
         <p className="mt-2.5 text-[0.96rem] leading-[1.8] text-muted">
           想到哪写到哪，没什么固定更新频率。
@@ -100,14 +100,21 @@ const HomePage = () => {
         <ul className="m-0 list-none space-y-4 p-0">
           {OPEN_WORKS.map((work) => (
             <li key={work.name}>
-              <a
-                href={work.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
-                {work.name}
-              </a>
+              <div className="flex items-baseline gap-2.5">
+                <a
+                  href={work.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                >
+                  {work.name}
+                </a>
+                {work.pinned ? (
+                  <span className="font-mono text-xs text-faint">
+                    置顶 · 我自己
+                  </span>
+                ) : null}
+              </div>
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {work.description}
               </p>

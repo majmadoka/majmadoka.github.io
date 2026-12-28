@@ -41,7 +41,9 @@ export const GardenLayout = ({ children, title }: GardenLayoutProps) => {
         <div
           data-scrolled={scrolled ? 'true' : 'false'}
           className={`garden-pill grid h-12 grid-cols-[5.25rem_minmax(0,1fr)_5.25rem] items-center gap-3 rounded-full ${
-            scrolled ? '-mx-3 px-3 sm:-mx-6 sm:px-6' : 'mx-0 px-0'
+            scrolled
+              ? '-mx-3.5 pl-5 pr-2 sm:-mx-6 sm:pl-6 sm:pr-2 md:-mx-12 md:pl-6 md:pr-2'
+              : 'mx-0 px-0'
           }`}
         >
           <Link
@@ -74,9 +76,7 @@ export const GardenLayout = ({ children, title }: GardenLayoutProps) => {
             ) : null}
           </div>
 
-          <div className="justify-self-end">
-            <ThemeToggle />
-          </div>
+          <ThemeToggle className="justify-self-end" />
         </div>
       </header>
 
