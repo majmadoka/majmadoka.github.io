@@ -4,7 +4,7 @@ import { GardenLayout } from '@/components/GardenLayout';
 
 const CatchAllNotFound = () => {
   useEffect(() => {
-    document.title = '404 — 鹿目圆';
+    document.title = '404 — Madoka';
   }, []);
 
   return (

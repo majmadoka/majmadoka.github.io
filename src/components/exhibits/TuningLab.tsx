@@ -20,66 +20,66 @@ const WOLF_MT_CENTS = 7 * 1200 - 11 * ((Math.log2(5) / 4) * 1200); // 737.6373
 const PRESETS: TuningPreset[] = [
   {
     id: 'just',
-    label: '纯律 4:5:6',
+    label: '纯律 (4:5:6)',
     kind: 'triad',
     ratios: [1, 5 / 4, 3 / 2],
     fifthErrCents: 0,
     thirdErrCents: 0,
-    beatNote: '0.00 Hz · 泛音完全锁相',
+    beatNote: '0 次/秒 · 完全静止',
     caption:
-      'C–E–G 严格按 4:5:6 震动，高次泛音严丝合缝，声波像静止的玻璃水面。',
+      '三个音的频率严格按 4:5:6 震动，高音泛音严丝合缝，听起来像一块纹丝不动的玻璃水面。',
   },
   {
     id: '12edo',
-    label: '现代钢琴 12-EDO',
+    label: '现代钢琴',
     kind: 'triad',
     ratios: [1, 2 ** (4 / 12), 2 ** (7 / 12)],
     fifthErrCents: 700 - PURE_FIFTH_CENTS,
     thirdErrCents: 400 - PURE_THIRD_CENTS,
-    beatNote: '10.38 Hz · 大三度微颤拍频',
+    beatNote: '约 10.4 次/秒 · 细微颤动',
     caption:
-      '五度仅窄 1.96 音分，大三度却宽了 13.69 音分；C 的 5 次泛音与 E 的 4 次泛音每秒碰撞十余次。',
+      '把八度硬切成十二等份。五度几乎准得听不出来，但大三度偏高了一点，两个音的泛音每秒互相撞出十来次微颤。',
   },
   {
     id: 'pyth',
-    label: '毕达哥拉斯 81:64',
+    label: '毕达哥拉斯律',
     kind: 'triad',
     ratios: [1, 81 / 64, 3 / 2],
     fifthErrCents: 0,
     thirdErrCents: Math.log2(81 / 64) * 1200 - PURE_THIRD_CENTS,
-    beatNote: '16.36 Hz · 尖锐粗糙拍频',
+    beatNote: '约 16.4 次/秒 · 紧绷发毛',
     caption:
-      '由纯五度连叠出的大三度整整偏高一个同音音差（+21.51 音分），中世纪因此把三度视作不协和音程。',
+      '全靠纯五度一路推出来的大三度偏高太多，声音听起来发紧发毛，这也是中世纪把三度当成不协和音程的原因。',
   },
   {
     id: 'wolf',
-    label: '中庸全音·狼五度',
+    label: '狼五度',
     kind: 'fifth',
     ratios: [1.25, 1.25 * centsToRatio(WOLF_MT_CENTS)],
     fifthErrCents: WOLF_MT_CENTS - PURE_FIFTH_CENTS,
     thirdErrCents: null,
-    beatNote: '20.4 Hz · 剧烈嚎叫（+35.68 音分）',
+    beatNote: '约 20.4 次/秒 · 剧烈发抖',
     caption:
-      '1/4 音差中庸全音律把十一个五度的误差全扫进 G♯–E♭，按下去像一头狼在琴箱里发抖嚎叫。',
+      '文艺复兴时期的中庸全音律为了保住常用调好听，把全部误差扫进最后一个冷门五度，按下去像一头狼在琴箱里发抖嚎叫。',
   },
   {
     id: '53edo',
-    label: '五十三律 53-EDO',
+    label: '五十三律',
     kind: 'triad',
     ratios: [1, 2 ** (17 / 53), 2 ** (31 / 53)],
     fifthErrCents: (31 / 53) * 1200 - PURE_FIFTH_CENTS,
     thirdErrCents: (17 / 53) * 1200 - PURE_THIRD_CENTS,
-    beatNote: '1.06 Hz · 几乎不可辨',
+    beatNote: '约 1.1 次/秒 · 几乎平顺',
     caption:
-      '西汉京房第 53 律「色育」与 17 世纪墨卡托各自撞上的数论奇迹：五度仅偏 -0.07 音分，三度仅偏 -1.41 音分。',
+      '把八度切成 53 等份后，五度与大三度同时精准到人耳几乎听不出偏差——这是西汉京房与十七世纪墨卡托各自撞上的巧合。',
   },
 ];
 
 const EDO_ROWS = [
-  { name: '12-EDO', fifth: -1.955, third: 13.686, note: '现代钢琴' },
-  { name: '19-EDO', fifth: -7.218, third: -7.366, note: '均衡折中' },
-  { name: '31-EDO', fifth: -5.181, third: 0.783, note: '惠更斯中庸闭合' },
-  { name: '53-EDO', fifth: -0.068, third: -1.408, note: '京房 / 墨卡托' },
+  { name: '12 等份', fifth: -1.955, third: 13.686, note: '现代钢琴' },
+  { name: '19 等份', fifth: -7.218, third: -7.366, note: '均衡折中' },
+  { name: '31 等份', fifth: -5.181, third: 0.783, note: '惠更斯推崇' },
+  { name: '53 等份', fifth: -0.068, third: -1.408, note: '京房 / 墨卡托' },
 ];
 
 const HARMONICS: ReadonlyArray<readonly [number, number]> = [
@@ -251,15 +251,15 @@ export const TuningLab = () => {
 
       <div className="mb-4 grid grid-cols-1 gap-2 font-mono text-xs sm:grid-cols-3">
         <div>
-          <span className="text-muted">纯五度误差 </span>
+          <span className="text-muted">五度偏差 </span>
           <span className="text-ink">{formatCents(active.fifthErrCents)}</span>
         </div>
         <div>
-          <span className="text-muted">纯大三度误差 </span>
+          <span className="text-muted">大三度偏差 </span>
           <span className="text-ink">{formatCents(active.thirdErrCents)}</span>
         </div>
         <div>
-          <span className="text-muted">声学拍频 </span>
+          <span className="text-muted">声音晃动 </span>
           <span className="text-ink">{active.beatNote}</span>
         </div>
       </div>
@@ -271,10 +271,10 @@ export const TuningLab = () => {
       <div className="border-t border-line pt-4">
         <div className="mb-2 flex items-baseline justify-between font-mono text-[11px] text-muted">
           <span>
-            四种等分律制的音分偏差对照（实心点 = 纯五度 3:2，空心点 = 纯大三度
-            5:4）
+            几种等分方案的音准偏差（实心点 = 五度，空心点 =
+            大三度，越近中间越准）
           </span>
-          <span>范围 ±16¢</span>
+          <span>单位：音分</span>
         </div>
 
         <svg
@@ -288,7 +288,7 @@ export const TuningLab = () => {
             y1={10}
             x2={midX}
             y2={svgH - 22}
-            stroke="var(--border)"
+            stroke="var(--c-line)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -301,7 +301,7 @@ export const TuningLab = () => {
                   y1={svgH - 22}
                   x2={tx}
                   y2={svgH - 18}
-                  stroke="var(--border)"
+                  stroke="var(--c-line)"
                   strokeWidth="1"
                 />
                 <text
@@ -309,7 +309,7 @@ export const TuningLab = () => {
                   y={svgH - 6}
                   textAnchor="middle"
                   fontSize="9.5"
-                  fill="var(--ink-muted)"
+                  fill="var(--c-muted)"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   {tick === 0 ? '0¢' : `${tick > 0 ? '+' : ''}${tick}`}
@@ -329,7 +329,7 @@ export const TuningLab = () => {
                   y={y + 3.5}
                   textAnchor="end"
                   fontSize="11"
-                  fill="var(--ink)"
+                  fill="var(--c-ink)"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   {row.name}
@@ -339,7 +339,7 @@ export const TuningLab = () => {
                   y1={y}
                   x2={rightX}
                   y2={y}
-                  stroke="var(--border)"
+                  stroke="var(--c-line)"
                   strokeWidth="1"
                 />
                 <line
@@ -347,7 +347,7 @@ export const TuningLab = () => {
                   y1={y}
                   x2={x3}
                   y2={y}
-                  stroke="var(--ink-muted)"
+                  stroke="var(--c-muted)"
                   strokeWidth="1.2"
                   opacity="0.45"
                 />
@@ -355,17 +355,17 @@ export const TuningLab = () => {
                   cx={x3}
                   cy={y}
                   r="4"
-                  fill="var(--bg)"
-                  stroke="var(--ink)"
+                  fill="var(--c-bg)"
+                  stroke="var(--c-ink)"
                   strokeWidth="1.5"
                 />
-                <circle cx={x5} cy={y} r="3.8" fill="var(--ink)" />
+                <circle cx={x5} cy={y} r="3.8" fill="var(--c-ink)" />
                 <text
                   x={rightX + 12}
                   y={y + 3.5}
                   textAnchor="start"
                   fontSize="10.5"
-                  fill="var(--ink-muted)"
+                  fill="var(--c-muted)"
                 >
                   {row.note}
                 </text>
@@ -376,9 +376,8 @@ export const TuningLab = () => {
       </div>
 
       <figcaption className="mt-3 text-xs leading-relaxed text-muted">
-        点击任意律制标签即可实时合成带 1–6 次泛音的持续和弦（C4 = 261.63
-        Hz）。建议戴耳机在「纯律 4:5:6」与「现代钢琴
-        12-EDO」之间来回切换，对比泛音干涉产生的细微拍频。
+        点上面的按钮可以直接在浏览器里合成并播放和弦（带 1 到 6
+        倍泛音，模仿真实乐器音色）。建议戴耳机在「纯律」和「现代钢琴」之间来回切，很容易听见现代钢琴大三和弦里那种细微的晃动。
       </figcaption>
     </figure>
   );

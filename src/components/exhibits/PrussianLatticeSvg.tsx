@@ -110,13 +110,13 @@ export const PrussianLatticeSvg = () => (
             fontWeight="600"
             fill="var(--c-ink)"
           >
-            空腔尺寸刚好契合
+            空腔大小刚好卡住目标
           </text>
           <text x="348" y="92" fontSize="12" fill="var(--c-muted)">
-            立方框架空隙对应放射性铯-137 (Cs⁺)
+            立方骨架里的空隙，尺寸恰好吻合
           </text>
           <text x="348" y="110" fontSize="12" fill="var(--c-muted)">
-            与铊 (Tl⁺) 的离子半径
+            放射性铯-137 (Cs⁺) 与重金属铊 (Tl⁺)
           </text>
 
           <text
@@ -126,21 +126,21 @@ export const PrussianLatticeSvg = () => (
             fontWeight="600"
             fill="var(--c-ink)"
           >
-            肠道内直接交换，不入血
+            只走肠道，不进血液
           </text>
           <text x="348" y="172" fontSize="12" fill="var(--c-muted)">
-            口服后截断肠肝循环，把放射性阳离子
+            吃下去后截住原本会在体内反复循环的
           </text>
           <text x="348" y="190" fontSize="12" fill="var(--c-muted)">
-            锁进晶格随粪便排出体外
+            放射性粒子，锁进笼子直接排出体外
           </text>
         </g>
       </svg>
     </div>
 
     <figcaption className="mt-3 text-xs leading-relaxed text-faint">
-      不溶性普鲁士蓝 Fe₄[Fe(CN)₆]₃ 单个晶胞空腔捕获 Cs⁺ 的原理简图（临床口服药
-      Radiogardase）。
+      普鲁士蓝的微观骨架由铁离子和氰根搭成三维方格，空腔大小刚好能锁住放射性铯（临床口服药
+      Radiogardase 的原理简图）。
     </figcaption>
   </figure>
 );

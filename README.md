@@ -1,6 +1,6 @@
 # majmadoka.github.io
 
-鹿目圆的数字花园与个人静态站：用来安放原创短篇小说、科学田野笔记、交互式图表展品与公开实验。
+Madoka 的个人主页，用来放短篇小说、笔记、交互式小图表和公开项目。
 
 Live: <https://majmadoka.github.io/>
 

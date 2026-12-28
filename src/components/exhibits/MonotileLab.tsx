@@ -452,38 +452,38 @@ interface FamilyPreset {
 const FAMILY_PRESETS: readonly FamilyPreset[] = [
   {
     id: 'chevron',
-    label: 'Chevron (0, 1)',
+    label: '折带 (0, 1)',
     t: 0,
-    status: '可周期铺砖 · 退化端点',
-    note: '所有 a 边缩为零，退化成普通六边形折带，可以平移重复。',
+    status: '可以平移重复（退化端点）',
+    note: '所有 a 边缩为零，退化成普通折带，可以像寻常地砖一样重复平移。',
   },
   {
     id: 'hat',
-    label: 'Hat (1, √3)',
+    label: 'Hat 帽子',
     t: 1 / 3,
-    status: '非周期单瓷砖 · 需翻面（12.73%）',
-    note: '8 只风筝拼成的经典 13 边形（两条共线 a 边合一），正反比锁死在 φ⁴。',
+    status: '永不重复 · 需要翻面（约 12.7%）',
+    note: '八只风筝拼成的经典十三边形，铺满平面时正反砖比例锁死在无理数 φ⁴。',
   },
   {
     id: 'spectre',
-    label: 'Tile(1, 1) / Spectre',
+    label: '等边 / Spectre',
     t: 0.5,
-    status: '等边弱手性 · 曲边后严格无镜像非周期',
-    note: '直边时禁止翻面则非周期；给 14 条等长边加上手性微弯即得 Spectre，彻底消除翻面砖。',
+    status: '全边等长 · 改成曲边后彻底不用翻面',
+    note: '十四条边完全一样长。把直边轻轻弯成带方向的曲线，就能物理上堵死翻面拼法，得到永远不用翻面的 Spectre。',
   },
   {
     id: 'turtle',
-    label: 'Turtle (√3, 1)',
+    label: 'Turtle 海龟',
     t: 2 / 3,
-    status: '非周期单瓷砖 · Hat 对偶（10 风筝）',
-    note: '与 Hat 互为参数对偶，面积 10√3，同样以 φ⁴ 为正反砖渐近比。',
+    status: '永不重复 · Hat 的姐妹形状',
+    note: '把 Hat 里的长短边比例对调后得到的形状，同样永远不重复，正反比也是 φ⁴。',
   },
   {
     id: 'comet',
-    label: 'Comet (1, 0)',
+    label: '彗星 (1, 0)',
     t: 1,
-    status: '可周期铺砖 · 退化端点',
-    note: '所有 b 边缩为零，再次跌回周期世界。',
+    status: '可以平移重复（退化端点）',
+    note: '所有 b 边缩为零，再次退回可以平移重复的普通瓷砖。',
   },
 ];
 
@@ -607,7 +607,7 @@ export const MonotileLab = () => {
                 : 'text-muted hover:text-ink'
             }`}
           >
-            实算非周期铺砖（H₀–H₂）
+            拼出 Hat 铺砖
           </button>
           <button
             type="button"
@@ -618,7 +618,7 @@ export const MonotileLab = () => {
                 : 'text-muted hover:text-ink'
             }`}
           >
-            连续家族 Tile(a, b) &amp; Spectre
+            把瓷砖慢慢变形
           </button>
         </div>
 
@@ -635,7 +635,7 @@ export const MonotileLab = () => {
                     : 'text-muted hover:text-ink'
                 }`}
               >
-                L{lv} ({lv === 0 ? '4' : lv === 1 ? '25' : '169'})
+                第 {lv} 层 ({lv === 0 ? '4' : lv === 1 ? '25' : '169'} 块)
               </button>
             ))}
             <span className="text-line">|</span>
@@ -644,7 +644,7 @@ export const MonotileLab = () => {
               onClick={() => setShowMeta((v) => !v)}
               className="cursor-pointer border-0 bg-transparent p-0 text-muted transition-colors hover:text-ink"
             >
-              {showMeta ? '隐藏超砖骨架' : '叠显超砖骨架'}
+              {showMeta ? '隐藏分组框' : '显示分组框'}
             </button>
           </div>
         ) : (
@@ -659,7 +659,7 @@ export const MonotileLab = () => {
                     : 'text-muted hover:text-ink'
                 }`}
               >
-                {curved ? '切回直边 Tile(1,1)' : '开启曲边 Spectre'}
+                {curved ? '切回直边' : '弯成 Spectre'}
               </button>
             )}
           </div>
@@ -681,7 +681,7 @@ export const MonotileLab = () => {
                   points={t.pts}
                   className={
                     t.reflected
-                      ? 'fill-ink stroke-paper'
+                      ? 'fill-ink stroke-bg'
                       : 'fill-transparent stroke-ink/55'
                   }
                   strokeWidth={level === 2 ? 0.14 : level === 1 ? 0.09 : 0.05}
@@ -710,26 +710,22 @@ export const MonotileLab = () => {
 
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
             <div>
-              总砖数{' '}
+              一共{' '}
               <span className="text-ink">
                 {patch.total} = {patch.fibRoot}²
-              </span>
-              （正 {patch.unref} / 实心反 {patch.ref}）
+              </span>{' '}
+              块（正面 {patch.unref} / 实心翻面 {patch.ref}）
             </div>
             <div>
               实测正反比 <span className="text-ink">{ratio.toFixed(4)}</span> ·
-              距 φ⁴（
-              {PHI4.toFixed(4)}）差 {err.toFixed(4)}
+              理论极限 φ⁴ ≈ {PHI4.toFixed(4)}（差 {err.toFixed(4)}）
             </div>
           </div>
 
           <figcaption className="mt-2 text-[0.8rem] leading-[1.6] text-muted">
-            实心块是全图中唯一被翻过面的镜像 Hat（永远孤立藏在每个 H
-            超砖中央，被三块正面砖环抱）。从 L0 到
-            L2，总砖数严格走过斐波那契完全平方序列 2² → 5² →
-            13²，且下一代的翻面砖数恰好等于上一代的正面砖数（1 → 3 →
-            22）。几何替换规则据 Craig S. Kaplan 开源
-            hatviz（BSD-3-Clause）移植。
+            纯黑实心的那几块，是全图里唯一被翻过面的反手砖——它们从不挨在一起，总是孤零零陷在每块六边形分组正中央，被三块正面砖围住。每放大一层，总砖数刚好踩在平方数
+            2²、5²、13² 上，而且下一层的翻面砖数正好等于上一层的正面砖数（1 → 3
+            → 22）。几何拼接规则据 Craig S. Kaplan 开源 hatviz 移植。
           </figcaption>
         </div>
       ) : (
@@ -801,21 +797,21 @@ export const MonotileLab = () => {
 
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line/70 pt-3 font-mono text-[0.76rem] text-muted">
             <div>
-              a = <span className="text-ink">{aVal.toFixed(3)}</span> · b ={' '}
-              <span className="text-ink">{bVal.toFixed(3)}</span> · Area ={' '}
+              边长 a = <span className="text-ink">{aVal.toFixed(3)}</span> · b ={' '}
+              <span className="text-ink">{bVal.toFixed(3)}</span> · 面积 ={' '}
               <span className="text-ink">{areaVal.toFixed(3)}</span>
             </div>
             <div className="text-ink">
               {activePreset
                 ? activePreset.status
-                : '一般非周期成员 · 需翻面（正反比 φ⁴）'}
+                : '一般非周期成员 · 需要翻面（正反比 φ⁴）'}
             </div>
           </div>
 
           <figcaption className="mt-2 text-[0.8rem] leading-[1.6] text-muted">
             {activePreset
               ? activePreset.note
-              : '除两端退化点 (0,1)、(1,0) 与中点等边 (1,1) 外，连续滑块上几乎每一处形状都是强迫非周期铺砖的爱因斯坦单瓷砖；面积恒满足 2√3·a² + 3ab + √3·b²。'}
+              : '除了最左、最右两个退化端点和正中间的等边点之外，滑块上随便停在哪里，得到的都是一块永远不会平移重复的单瓷砖。'}
           </figcaption>
         </div>
       )}

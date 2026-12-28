@@ -13,7 +13,7 @@ const StoryPage = () => {
   const story = storyIndex >= 0 ? stories[storyIndex] : undefined;
 
   useEffect(() => {
-    document.title = story ? `${story.title} — 鹿目圆` : '404 — 鹿目圆';
+    document.title = story ? `${story.title} — Madoka` : '404 — Madoka';
   }, [story]);
 
   if (slug !== normalizedSlug) {

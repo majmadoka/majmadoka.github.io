@@ -35,7 +35,7 @@ export const GardenLayout = ({ children }: GardenLayoutProps) => {
           to="/"
           className="font-semibold tracking-tight text-ink transition-colors hover:text-accent"
         >
-          鹿目圆
+          Madoka
         </Link>
 
         <nav aria-label="主导航" className="flex items-center gap-5 text-muted">
@@ -74,7 +74,7 @@ export const GardenLayout = ({ children }: GardenLayoutProps) => {
       <main>{children}</main>
 
       <footer className="mt-20 flex items-center justify-between gap-4 border-t border-line pt-6 text-xs text-faint">
-        <span>鹿目圆 · 2026</span>
+        <span>Madoka · 2026</span>
         <a
           href="https://github.com/majmadoka/majmadoka.github.io"
           target="_blank"

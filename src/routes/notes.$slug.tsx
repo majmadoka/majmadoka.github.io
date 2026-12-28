@@ -12,7 +12,7 @@ const NotePage = () => {
   const note = noteIndex >= 0 ? notes[noteIndex] : undefined;
 
   useEffect(() => {
-    document.title = note ? `${note.title} — 鹿目圆` : '404 — 鹿目圆';
+    document.title = note ? `${note.title} — Madoka` : '404 — Madoka';
   }, [note]);
 
   if (slug !== normalizedSlug) {

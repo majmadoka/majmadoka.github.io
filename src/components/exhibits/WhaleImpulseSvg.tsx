@@ -15,7 +15,7 @@ export const WhaleImpulseSvg = () => (
           fontWeight="600"
           fill="var(--c-ink)"
         >
-          人类元音 /a/：准周期稳态波形（约 100–200 毫秒）
+          人类发元音「啊」的声音（持续约 0.1 到 0.2 秒）
         </text>
         <line
           x1="8"
@@ -38,7 +38,7 @@ export const WhaleImpulseSvg = () => (
           fontSize="11"
           fill="var(--c-muted)"
         >
-          声带持续振动加口腔主动滤波，这是线性预测编码（LPC）的设计前提
+          声带持续振动，口腔像共鸣箱一样持续塑形，常规语音分析算法正是按这种声音设计的
         </text>
 
         <line
@@ -58,7 +58,7 @@ export const WhaleImpulseSvg = () => (
           fontWeight="600"
           fill="var(--c-ink)"
         >
-          抹香鲸单次咔嗒声：超短宽带瞬态脉冲（仅约 100 微秒）
+          抹香鲸单次咔嗒声（只持续约万分之一秒）
         </text>
         <line
           x1="8"
@@ -81,7 +81,7 @@ export const WhaleImpulseSvg = () => (
           fontSize="10"
           fill="var(--c-accent)"
         >
-          主脉冲 ~0.1ms
+          主脉冲 ~0.1 毫秒
         </text>
         <text
           x="206"
@@ -90,14 +90,13 @@ export const WhaleImpulseSvg = () => (
           fontSize="10"
           fill="var(--c-faint)"
         >
-          颅腔被动回声 p1 / p2 ...
+          头骨里的几道回声
         </text>
       </svg>
     </div>
 
     <figcaption className="mt-3 text-xs leading-relaxed text-faint">
-      时间尺度相差近一千倍：拿面向稳态语音的 LPC 强行拟合 100
-      微秒瞬态脉冲，很容易把鲸脑油油囊的被动脉冲响应误判成主动构音的元音共振峰。
+      两种声音的持续时间差了将近一千倍。把为人类长元音设计的语音分析算法套到万分之一秒的短脉冲上，很容易把声音在鲸鱼大头骨里来回反弹的物理回声，错认成主动发出的元音。
     </figcaption>
   </figure>
 );

@@ -6,21 +6,21 @@ import { OPEN_WORKS } from '@/data/works';
 
 const HomePage = () => {
   useEffect(() => {
-    document.title = '鹿目圆';
+    document.title = 'Madoka';
   }, []);
 
   return (
     <GardenLayout>
       <section className="mb-14">
         <h1 className="m-0 text-xl font-semibold tracking-tight text-ink">
-          鹿目圆
+          Madoka
         </h1>
         <p className="mt-4 text-[0.96rem] leading-[1.8] text-muted">
-          这里是我的个人主页，放一些自己写的短篇小说、翻完一手资料后顺手整理的笔记，还有几个放在
-          GitHub 上的开源小东西。
+          这里是我的个人主页，放一些自己写的短篇小说、平时顺手琢磨明白的小事，还有几个放在
+          GitHub 上的小工具。
         </p>
         <p className="mt-2.5 text-[0.96rem] leading-[1.8] text-muted">
-          没什么固定更新频率，写完了或者想通了什么就往这儿放。
+          想到哪写到哪，没什么固定更新频率。
         </p>
       </section>
 

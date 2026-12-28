@@ -123,7 +123,7 @@ export const AntihydraWalk = () => {
                 : 'border-transparent text-faint hover:text-ink'
             }`}
           >
-            真实空带 n₀ = 8（未决）
+            真实起点（从 8 开始，至今未停）
           </button>
           <button
             type="button"
@@ -136,7 +136,7 @@ export const AntihydraWalk = () => {
                 : 'border-transparent text-faint hover:text-ink'
             }`}
           >
-            对照组 n₀ = 10（第 7 宏步停机）
+            对照组（从 10 开始，第 7 轮停机）
           </button>
         </div>
 
@@ -153,7 +153,7 @@ export const AntihydraWalk = () => {
                     : 'text-faint hover:text-ink'
                 }`}
               >
-                k={step}
+                {step} 轮
               </button>
             ))}
           </div>
@@ -213,7 +213,7 @@ export const AntihydraWalk = () => {
             fontSize="10"
             fill="var(--c-accent)"
           >
-            b = -1 停机悬崖 (F, 0)
+            跌破 0 即停机 (b = -1)
           </text>
 
           {mode === 'antihydra' && (
@@ -263,33 +263,33 @@ export const AntihydraWalk = () => {
             fill="var(--c-faint)"
           >
             {mode === 'antihydra'
-              ? `k = ${last.k}（虚线：理论平均漂移 +0.5k）`
-              : 'k = 7（真实图灵机第 15,521 步停机）'}
+              ? `第 ${last.k} 轮（虚线是平均上升趋势）`
+              : '第 7 轮（原机在第 15,521 步停机）'}
           </text>
         </svg>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-line pt-3 text-xs sm:grid-cols-4">
         <div>
-          <span className="block text-faint">当前终点</span>
+          <span className="block text-faint">当前位置</span>
           <span className="font-mono text-ink">
-            k={last.k}, b={last.b}
+            第 {last.k} 轮, b={last.b}
           </span>
         </div>
         <div>
-          <span className="block text-faint">偶(+2) / 奇(-1)</span>
+          <span className="block text-faint">偶数(+2) / 奇数(-1)</span>
           <span className="font-mono text-ink">
             {evens} / {odds}
           </span>
         </div>
         <div>
-          <span className="block text-faint">n_k 数值</span>
+          <span className="block text-faint">当前数字 n</span>
           <span className="font-mono text-ink">
             {formatBigIntShort(last.n)}
           </span>
         </div>
         <div>
-          <span className="block text-faint">启发式停机概率 φ⁻⁽ᵇ⁺¹⁾</span>
+          <span className="block text-faint">按抛硬币估算停机概率</span>
           <span className="font-mono text-ink">
             {formatRuinProb(last.b, last.halted)}
           </span>
@@ -297,10 +297,10 @@ export const AntihydraWalk = () => {
       </div>
 
       <figcaption className="mt-3 text-xs leading-relaxed text-faint">
-        浏览器内以精确 BigInt 实时计算：每步按 n 奇偶决定 b 跳 +2 还是 -1。从 n₀
-        = 10 出发虽一度爬上 b = 3，随后连续撞上四个奇数（33 → 49 → 73 → 109 →
-        163）直接跌穿 0；而真实空带对应的 n₀ = 8 开局三连偶直冲 b =
-        6，此后沿着斜率 +0.5 一路远离悬崖。
+        直接在浏览器里用精确大整数一步步算出来的结果。每轮看数字 n
+        是偶还是奇，决定高度 b 往上跳两格还是往下掉一格：从 10 开始虽然一度爬到
+        3，随后连撞四个奇数直接跌破地板停机；从 8 开始开局连中三个偶数冲上
+        6，此后沿着虚线一路越爬越高。
       </figcaption>
     </figure>
   );
